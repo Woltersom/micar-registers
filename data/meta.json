@@ -1,11 +1,13 @@
 {
-  "last_checked": "2026-11-30T19:50:38+00:00",
+  "last_checked": "2026-12-02T03:48:00+00:00",
   "record_counts": {
     "whitepapers": 678,
     "art": 0,
     "emt": 26,
-    "casps": 414,
     "non_compliant": 218
   },
-  "last_change_at": "2026-11-27T17:05:15+00:00"
+  "last_change_at": "2026-11-27T17:05:15+00:00",
+  "last_errors": {
+    "casps": "HTTPSConnectionPool(host='api.scrapingant.com', port=443): Read timed out. (read timeout=30)"
+  }
 }
