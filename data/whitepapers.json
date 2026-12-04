@@ -1,6 +1,6 @@
 {
   "register": "whitepapers",
-  "generated_at": "2026-12-03T08:30:28+00:00",
+  "generated_at": "2026-12-04T15:32:15+00:00",
   "records": [
     {
       "id": "dfea4f01709f83f8",
@@ -455,14 +455,14 @@
       "head_office_country": null,
       "whitepapers": [
         {
-          "url": "https://abloxx.com/en",
+          "url": "https://www.teroxx.com/xrt/token",
           "casp_name": null,
           "casp_lei": null,
           "offer_countries": [],
           "dti": null,
           "dti_ffg": null,
           "comments": null,
-          "last_update": "06/11/2026"
+          "last_update": "30/11/2026"
         }
       ]
     },
@@ -493,6 +493,26 @@
           "dti_ffg": null,
           "comments": null,
           "last_update": "21/08/2025"
+        }
+      ]
+    },
+    {
+      "id": "ea87ca510f69d171",
+      "competent_authority": "Cyprus Securities and Exchange Commission (CySEC)",
+      "home_member_state": "CY",
+      "name": "Planck Network ($PLANCK)",
+      "lei": null,
+      "head_office_country": null,
+      "whitepapers": [
+        {
+          "url": "https://plancknetwork.com/whitepaper.pdf",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": null,
+          "dti_ffg": null,
+          "comments": "withdrawn",
+          "last_update": "09/10/2026"
         }
       ]
     },
@@ -548,15 +568,15 @@
       ]
     },
     {
-      "id": "4f702e617baa841e",
+      "id": "9316dc6bd556f784",
       "competent_authority": "Cyprus Securities and Exchange Commission (CySEC)",
       "home_member_state": "CY",
-      "name": "Extended Ecosystem Limited",
+      "name": "Extended Token (XTEN)",
       "lei": "254900J8L1AH6UY4R469",
       "head_office_country": null,
       "whitepapers": [
         {
-          "url": "https://token.extended.exchange/whitepaper",
+          "url": "https://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper",
           "casp_name": null,
           "casp_lei": null,
           "offer_countries": [
@@ -590,7 +610,7 @@
           "dti": "VKW3279LN",
           "dti_ffg": "11XZ8QS80",
           "comments": null,
-          "last_update": "09/10/2026"
+          "last_update": "30/11/2026"
         }
       ]
     },
@@ -10498,6 +10518,16 @@
           "dti_ffg": null,
           "comments": null,
           "last_update": "22/08/2025"
+        },
+        {
+          "url": "https://whitepaper.swe.at/mica-compliant-white-paper",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "NTKWBN7HX",
+          "dti_ffg": "DFK01RSF7",
+          "comments": null,
+          "last_update": "20/11/2026"
         }
       ]
     },
@@ -11188,6 +11218,44 @@
           "dti_ffg": null,
           "comments": null,
           "last_update": "24/10/2025"
+        },
+        {
+          "url": "https://almanak.co/almanak-mica-wp-v3.pdf",
+          "casp_name": "Not Multiverse Ltd",
+          "casp_lei": null,
+          "offer_countries": [
+            "AT",
+            "BE",
+            "BG",
+            "HR",
+            "CY",
+            "CZ",
+            "DK",
+            "EE",
+            "FI",
+            "FR",
+            "DE",
+            "GR",
+            "HU",
+            "IE",
+            "IT",
+            "LV",
+            "LT",
+            "LU",
+            "MT",
+            "NL",
+            "PL",
+            "PT",
+            "RO",
+            "SK",
+            "SI",
+            "ES",
+            "SE"
+          ],
+          "dti": "TF8CJD1Z5",
+          "dti_ffg": "GQ7CR80MW",
+          "comments": "The White Paper has been updated to remove certain planned token functionalities and roadmap features, clarify its language, align its format with applicable MiCA requirements, and disclose the issuer’s intended liquidation, the phased discontinuation of the project, and the potential impact on the token.",
+          "last_update": "03/12/2026"
         }
       ]
     },
@@ -15132,6 +15200,16 @@
           "dti_ffg": "F5KJ440CG",
           "comments": null,
           "last_update": "25/09/2026"
+        },
+        {
+          "url": "https://whitepaper.sleepagotchi.com/",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "VQCR4396D",
+          "dti_ffg": "F5KJ440CG",
+          "comments": null,
+          "last_update": "20/11/2026"
         }
       ]
     },
@@ -15673,6 +15751,126 @@
           "dti_ffg": "7ZT7NZ5DW",
           "comments": null,
           "last_update": "20/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "08e60c8dc26332cc",
+      "competent_authority": "Central Bank of Ireland (CBI)",
+      "home_member_state": "IE",
+      "name": "Concrete Network, Ltd.",
+      "lei": "254900W7FT9E668PZ426",
+      "head_office_country": "VG",
+      "whitepapers": [
+        {
+          "url": "https://concretefoundation.xyz/",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "N8Q5L0045",
+          "dti_ffg": "RT8B8HKN9",
+          "comments": null,
+          "last_update": "20/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "2293a56bf21a9c25",
+      "competent_authority": "Central Bank of Ireland (CBI)",
+      "home_member_state": "IE",
+      "name": "TIME'S FRIENDS LTD",
+      "lei": "2549006JC3GYNVQQJ981",
+      "head_office_country": null,
+      "whitepapers": [
+        {
+          "url": "https://docs.xagt.ai/litepaper/X-Agent-Micar-Whitepaper",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "N8X93420T",
+          "dti_ffg": "SK29RCBKG",
+          "comments": null,
+          "last_update": "02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "320f413898d254d2",
+      "competent_authority": "Central Bank of Ireland (CBI)",
+      "home_member_state": "IE",
+      "name": "RWAI TECH INC.",
+      "lei": "984500BFBDC56BBDAA12",
+      "head_office_country": "PA",
+      "whitepapers": [
+        {
+          "url": "rwai.micarwhitepapers.eu",
+          "casp_name": "Payward Global Solutions LTD",
+          "casp_lei": "9845003D98SCC2851458",
+          "offer_countries": [],
+          "dti": "5K5ZRNWT6",
+          "dti_ffg": "BSJS2Q23T",
+          "comments": null,
+          "last_update": "02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "4ca28b7ad7ff0817",
+      "competent_authority": "Central Bank of Ireland (CBI)",
+      "home_member_state": "IE",
+      "name": "Somnia TokenCo. Ltd.",
+      "lei": "9845005E6C97V1EE5C08",
+      "head_office_country": null,
+      "whitepapers": [
+        {
+          "url": "https://docs.somnia.network/concepts/miscellaneous/legal/micar-whitepaper",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "9D6X04CTM",
+          "dti_ffg": "JM64NSQ08",
+          "comments": null,
+          "last_update": "02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "ee28806e1d6b7824",
+      "competent_authority": "Central Bank of Ireland (CBI)",
+      "home_member_state": "IE",
+      "name": "XnY Foundation",
+      "lei": "98450093EA468CD70S86",
+      "head_office_country": "AY",
+      "whitepapers": [
+        {
+          "url": "https://xny.ai/mica",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "PC0M9MBHW",
+          "dti_ffg": "KSDS69W0L",
+          "comments": null,
+          "last_update": "02/12/2026"
+        }
+      ]
+    },
+    {
+      "id": "67fc6cbe513311d0",
+      "competent_authority": "Central Bank of Ireland (CBI)",
+      "home_member_state": "IE",
+      "name": "Lofi The Yeti Corp.",
+      "lei": null,
+      "head_office_country": "PA",
+      "whitepapers": [
+        {
+          "url": "https://lofitheyeti.com",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "PBTT8F2LT",
+          "dti_ffg": "ZBSCCQ9QH",
+          "comments": null,
+          "last_update": "02/12/2026"
         }
       ]
     },
@@ -25096,6 +25294,108 @@
           "dti_ffg": null,
           "comments": "wp update",
           "last_update": "26/10/2026"
+        }
+      ]
+    },
+    {
+      "id": "339d70bfd3924c86",
+      "competent_authority": "Netherlands Authority for the Financial Markets (AFM)",
+      "home_member_state": "NL",
+      "name": "Cancore Foundation",
+      "lei": "984500A987D4EABD9X19",
+      "head_office_country": "KY",
+      "whitepapers": [
+        {
+          "url": "https://cancore.micarwhitepapers.eu",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "dti": "JC0DHQ49S | 7PC60SKB9 | FQ98L257N",
+          "dti_ffg": "GS1SV09NV",
+          "comments": "wp update",
+          "last_update": "30/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "d11958c150c276f2",
+      "competent_authority": "Netherlands Authority for the Financial Markets (AFM)",
+      "home_member_state": "NL",
+      "name": "Variational Token Holding Limited",
+      "lei": "98450069A81A596HEC94",
+      "head_office_country": "VG",
+      "whitepapers": [
+        {
+          "url": "https://Variational.micarwhitepapers.eu",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "dti": "MRXZRKS50",
+          "dti_ffg": "5JQHT9KTX",
+          "comments": "wp update",
+          "last_update": "30/11/2026"
         }
       ]
     },

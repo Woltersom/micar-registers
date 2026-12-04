@@ -16016,5 +16016,437 @@
     "id": "e0a988a3baed5501",
     "name": "Maturesorio",
     "timestamp": "2026-11-27T17:05:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "whitepapers",
+    "id": "28a414e16665d0be",
+    "name": "Teroxx Rewards Ltd",
+    "detail": [
+      {
+        "kind": "field_changed",
+        "field": "whitepapers"
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "ea87ca510f69d171",
+    "name": "Planck Network ($PLANCK)",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "9316dc6bd556f784",
+    "name": "Extended Token (XTEN)",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "whitepapers",
+    "id": "52090e4c6803926b",
+    "name": "The Sweat Foundation Ltd",
+    "detail": [
+      {
+        "kind": "field_changed",
+        "field": "whitepapers"
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "whitepapers",
+    "id": "e4a6913a80eb546b",
+    "name": "Eterna Ltd.",
+    "detail": [
+      {
+        "kind": "field_changed",
+        "field": "whitepapers"
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "whitepapers",
+    "id": "16c28369ae1ec072",
+    "name": "Gotchi Labs Ltd",
+    "detail": [
+      {
+        "kind": "field_changed",
+        "field": "whitepapers"
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "08e60c8dc26332cc",
+    "name": "Concrete Network, Ltd.",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "2293a56bf21a9c25",
+    "name": "TIME'S FRIENDS LTD",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "320f413898d254d2",
+    "name": "RWAI TECH INC.",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "4ca28b7ad7ff0817",
+    "name": "Somnia TokenCo. Ltd.",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "ee28806e1d6b7824",
+    "name": "XnY Foundation",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "67fc6cbe513311d0",
+    "name": "Lofi The Yeti Corp.",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "339d70bfd3924c86",
+    "name": "Cancore Foundation",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "d11958c150c276f2",
+    "name": "Variational Token Holding Limited",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "whitepapers",
+    "id": "4f702e617baa841e",
+    "name": "Extended Ecosystem Limited",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "34abe692a7054a67",
+    "name": "Coinfinity GmbH",
+    "detail": [
+      {
+        "kind": "service_countries_added",
+        "code": "a",
+        "countries": [
+          "IE"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "c",
+        "countries": [
+          "IE"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "d",
+        "countries": [
+          "IE"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "h",
+        "countries": [
+          "IE"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "j",
+        "countries": [
+          "IE"
+        ]
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "8bcfffe68c1ac7b3",
+    "name": "FF Digital EOOD",
+    "detail": [
+      "address: Bulgaria, 1164 Sofia,  Lozenets district, 55 Korab Planina Str. → Sofia 1606, Bulgaria, 53 - 55 Gen. Totleben Blvd."
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "8b4af762a51d1cbe",
+    "name": "Bifinance EOOD",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "bc826bced6d1478a",
+    "name": "Raiffeisenbank Schwabmünchen-Stauden eG",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "9e18c5504821a130",
+    "name": "Volksbank Möckmühl eG",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "56f1691f91ed6c82",
+    "name": "Volksbank Raiffeisenbank Nordoberpfalz eG",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "99cccf2863cc98e5",
+    "name": "Pluto.markets Fondsmæglerselskab A/S",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "633484e79f6daf5b",
+    "name": "VENGA EUROPE S.L.",
+    "detail": [
+      "name: VENGA EUROPE, S.L. → VENGA EUROPE S.L."
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "d7806aa8a57e6131",
+    "name": "BIT BASE S.L.",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "6634e135a1a5aa02",
+    "name": "RELAI EU SASU",
+    "detail": [
+      {
+        "kind": "service_countries_added",
+        "code": "c",
+        "countries": [
+          "IS",
+          "NO"
+        ]
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "686886ab27de5fcc",
+    "name": "COINHOUSE SAS",
+    "detail": [
+      {
+        "kind": "service_countries_added",
+        "code": "a",
+        "countries": [
+          "AT",
+          "CY",
+          "DE",
+          "GR",
+          "IE",
+          "IT",
+          "MT",
+          "NL",
+          "RO"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "c",
+        "countries": [
+          "AT",
+          "CY",
+          "DE",
+          "GR",
+          "IE",
+          "IT",
+          "MT",
+          "NL",
+          "RO"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "d",
+        "countries": [
+          "AT",
+          "CY",
+          "DE",
+          "GR",
+          "IE",
+          "IT",
+          "MT",
+          "NL",
+          "RO"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "e",
+        "countries": [
+          "AT",
+          "CY",
+          "DE",
+          "GR",
+          "IE",
+          "IT",
+          "MT",
+          "NL",
+          "RO"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "h",
+        "countries": [
+          "AT",
+          "CY",
+          "DE",
+          "GR",
+          "IE",
+          "IT",
+          "MT",
+          "NL",
+          "RO"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "i",
+        "countries": [
+          "AT",
+          "CY",
+          "DE",
+          "GR",
+          "IE",
+          "IT",
+          "MT",
+          "NL",
+          "RO"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "j",
+        "countries": [
+          "AT",
+          "CY",
+          "DE",
+          "GR",
+          "IE",
+          "IT",
+          "MT",
+          "NL",
+          "RO"
+        ]
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "e4d01c5137a2523d",
+    "name": "STACKINSAT SAS",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "d608759a9881c5f8",
+    "name": "WHITE TECH Limited liability company for services",
+    "detail": [
+      {
+        "kind": "service_countries_added",
+        "code": "a",
+        "countries": [
+          "ES",
+          "IT"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "c",
+        "countries": [
+          "ES",
+          "IT"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "d",
+        "countries": [
+          "ES",
+          "IT"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "j",
+        "countries": [
+          "ES",
+          "IT"
+        ]
+      }
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "9f1fed1d4b14fa30",
+    "name": "Depa LV SIA",
+    "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "e57d21e5e9545b28",
+    "name": "VAAC Technology B.V.",
+    "detail": [
+      "name: WEB3 Technology B.V. → VAAC Technology B.V.",
+      "commercial name: Ari10, Ari10 NL, WEB3 Technology B.V., RGLTD\nCashify → VAAC Technology B.V., RGLTD, Cashify"
+    ],
+    "timestamp": "2026-12-04T15:32:15+00:00"
   }
 ]
