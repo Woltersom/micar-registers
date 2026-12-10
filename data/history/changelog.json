@@ -16448,5 +16448,234 @@
       "commercial name: Ari10, Ari10 NL, WEB3 Technology B.V., RGLTD\nCashify → VAAC Technology B.V., RGLTD, Cashify"
     ],
     "timestamp": "2026-12-04T15:32:15+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "whitepapers",
+    "id": "3eaefefd7224df07",
+    "name": "MiCA Crypto Alliance Opco Limited",
+    "detail": [
+      {
+        "kind": "field_changed",
+        "field": "whitepapers"
+      }
+    ],
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "whitepapers",
+    "id": "66f5bb963326ea93",
+    "name": "Polymer (BVI) Ltd",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "39d8a87a3795c189",
+    "name": "Unlimit Crypto Ltd",
+    "detail": [
+      {
+        "kind": "service_removed",
+        "code": "a"
+      },
+      {
+        "kind": "service_removed",
+        "code": "c"
+      },
+      {
+        "kind": "service_removed",
+        "code": "d"
+      },
+      {
+        "kind": "service_removed",
+        "code": "f"
+      },
+      {
+        "kind": "service_removed",
+        "code": "j"
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "e",
+        "countries": [
+          "AT",
+          "BE",
+          "BG",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "EL",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "LI",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      },
+      {
+        "kind": "service_countries_added",
+        "code": "g",
+        "countries": [
+          "AT",
+          "BE",
+          "BG",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "EL",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "LI",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      }
+    ],
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "3696999285e5ac39",
+    "name": "PEPPERSTONE EU LIMITED",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "6d3d06c482302cde",
+    "name": "Commerzbank Aktiengesellschaft",
+    "detail": [
+      {
+        "kind": "service_added",
+        "code": "e"
+      }
+    ],
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "06fcd9d8d06caaea",
+    "name": "Raiffeisenbank Main-Spessart eG",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "1ad94c2655580236",
+    "name": "Volksbank Rhein-Lippe eG",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "cc3c5eeb0dab3103",
+    "name": "Volksbank Thüringen Mitte eG",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "ae37e1c9eb1443cc",
+    "name": "Nuvei Liquidity UAB",
+    "detail": [
+      "website: https://simplex.com → https://simplex.com ; https://www.nuvei.com"
+    ],
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "3a4be5540b28d593",
+    "name": "UAB Miqa",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "7064e2b79f7a5d4c",
+    "name": "STOKR S.A.",
+    "detail": [
+      {
+        "kind": "no_meaningful_change"
+      }
+    ],
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "9b960f1ac5a6e163",
+    "name": "Zap (Strike) Europe Limited",
+    "detail": [
+      "lei: 984500457TABOA3BZ224 → 984500457TAB0A3BZ224"
+    ],
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "f0afec867f167785",
+    "name": "Hillgate Finance B.V.",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "non_compliant",
+    "id": "e626983f79c9e328",
+    "name": "Novaris Capital",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "non_compliant",
+    "id": "4eec1c7ea6886f3c",
+    "name": "Xrunpelyx",
+    "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "added",
+    "register": "non_compliant",
+    "id": "ded11cfc0f8e62bb",
+    "name": "Flex Market Option",
+    "timestamp": "2026-12-10T23:40:30+00:00"
   }
 ]

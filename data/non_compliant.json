@@ -1,6 +1,6 @@
 {
   "register": "non_compliant",
-  "generated_at": "2026-12-09T21:54:36+00:00",
+  "generated_at": "2026-12-10T23:40:30+00:00",
   "records": [
     {
       "id": "a9d01e05b67008ae",
@@ -2647,6 +2647,48 @@
       "decision_date": "19/11/2026",
       "comments": null,
       "last_update": "23/11/2026"
+    },
+    {
+      "id": "e626983f79c9e328",
+      "competent_authority": "Commissione Nazionale per le Societa e la Borsa (CONSOB)",
+      "home_member_state": "IT",
+      "name": "Novaris Capital",
+      "lei": null,
+      "head_office_country": null,
+      "website": "https://novaris-capitallimited.cfd",
+      "article_17_infringement": "No",
+      "reason": "None",
+      "decision_date": "09/12/2026",
+      "comments": null,
+      "last_update": "10/12/2026"
+    },
+    {
+      "id": "4eec1c7ea6886f3c",
+      "competent_authority": "Commissione Nazionale per le Societa e la Borsa (CONSOB)",
+      "home_member_state": "IT",
+      "name": "Xrunpelyx",
+      "lei": null,
+      "head_office_country": null,
+      "website": "https://xrunpelyx.it|https://xrunpelyx.com",
+      "article_17_infringement": "No",
+      "reason": "None",
+      "decision_date": "09/12/2026",
+      "comments": null,
+      "last_update": "10/12/2026"
+    },
+    {
+      "id": "ded11cfc0f8e62bb",
+      "competent_authority": "Commissione Nazionale per le Societa e la Borsa (CONSOB)",
+      "home_member_state": "IT",
+      "name": "Flex Market Option",
+      "lei": null,
+      "head_office_country": null,
+      "website": "https://www.flexmarketoption247.com",
+      "article_17_infringement": "No",
+      "reason": "None",
+      "decision_date": "09/12/2026",
+      "comments": null,
+      "last_update": "10/12/2026"
     },
     {
       "id": "4440053c81c08410",

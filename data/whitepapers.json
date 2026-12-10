@@ -1,6 +1,6 @@
 {
   "register": "whitepapers",
-  "generated_at": "2026-12-09T21:54:36+00:00",
+  "generated_at": "2026-12-10T23:40:30+00:00",
   "records": [
     {
       "id": "dfea4f01709f83f8",
@@ -12816,6 +12816,16 @@
           "dti_ffg": "2R50HSCVB",
           "comments": null,
           "last_update": "16/06/2026"
+        },
+        {
+          "url": "https://storage.googleapis.com/exponential-science-project1.appspot.com/IXBRL/PEARL%20-%2006-11-2026/PEARL-viewer.xhtml",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [],
+          "dti": "S81V8R5CC",
+          "dti_ffg": "HMK4X43KV",
+          "comments": null,
+          "last_update": "09/12/2026"
         }
       ]
     },
@@ -25396,6 +25406,57 @@
           "dti_ffg": "5JQHT9KTX",
           "comments": "wp update",
           "last_update": "30/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "66f5bb963326ea93",
+      "competent_authority": "Netherlands Authority for the Financial Markets (AFM)",
+      "home_member_state": "NL",
+      "name": "Polymer (BVI) Ltd",
+      "lei": "98450048407A0AC0CJ80",
+      "head_office_country": "VG",
+      "whitepapers": [
+        {
+          "url": "https://polymer.micarwhitepapers.eu",
+          "casp_name": null,
+          "casp_lei": null,
+          "offer_countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "dti": "4V2DV2079",
+          "dti_ffg": "GT8RKPR8F",
+          "comments": "wp update",
+          "last_update": "02/12/2026"
         }
       ]
     },

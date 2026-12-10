@@ -1,6 +1,6 @@
 {
   "register": "casps",
-  "generated_at": "2026-12-09T21:54:36+00:00",
+  "generated_at": "2026-12-10T23:40:30+00:00",
   "records": [
     {
       "id": "67737a1e35f92605",
@@ -6809,60 +6809,80 @@
       "status": "active",
       "services": [
         {
-          "service": "a. providing custody and administration of crypto-assets on behalf of clients",
-          "countries": [
-            "CY"
-          ],
-          "comments": null,
-          "last_update": "15/07/2026"
-        },
-        {
-          "service": "c. exchange of crypto-assets for funds",
-          "countries": [
-            "CY"
-          ],
-          "comments": null,
-          "last_update": "15/07/2026"
-        },
-        {
-          "service": "d. exchange of crypto-assets for other crypto-assets",
-          "countries": [
-            "CY"
-          ],
-          "comments": null,
-          "last_update": "15/07/2026"
-        },
-        {
           "service": "e. execution of orders for crypto-assets on behalf of clients",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
-        },
-        {
-          "service": "f. placing of crypto-assets",
-          "countries": [
-            "CY"
-          ],
-          "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "07/12/2026"
         },
         {
           "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
-        },
-        {
-          "service": "j. providing transfer services for crypto-assets on behalf of clients",
-          "countries": [
-            "CY"
-          ],
-          "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "07/12/2026"
         }
       ],
       "source": "esma"
@@ -8019,6 +8039,72 @@
           ],
           "comments": null,
           "last_update": "10/11/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "3696999285e5ac39",
+      "competent_authority": "Cyprus Securities and Exchange Commission (CySEC)",
+      "home_member_state": "CY",
+      "name": "PEPPERSTONE EU LIMITED",
+      "lei": "549300Y04UGQVUFYP625",
+      "head_office_country": null,
+      "commercial_name": null,
+      "address": "3 Myronos Street, 3035 Limassol, Cyprus",
+      "website": "www.pepperstone.com",
+      "platform_website": null,
+      "authorisation_date": "23/11/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "a. providing custody and administration of crypto-assets on behalf of clients",
+          "countries": [
+            "CY"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "c. exchange of crypto-assets for funds",
+          "countries": [
+            "CY"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "d. exchange of crypto-assets for other crypto-assets",
+          "countries": [
+            "CY"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "CY"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "CY"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "j. providing transfer services for crypto-assets on behalf of clients",
+          "countries": [
+            "CY"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
         }
       ],
       "source": "esma"
@@ -10242,6 +10328,14 @@
           ],
           "comments": null,
           "last_update": "20/10/2025"
+        },
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
         }
       ],
       "source": "esma"
@@ -14487,6 +14581,84 @@
           ],
           "comments": null,
           "last_update": "03/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "06fcd9d8d06caaea",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "Raiffeisenbank Main-Spessart eG",
+      "lei": "529900GVT9FAV11P1I47",
+      "head_office_country": "DE",
+      "commercial_name": "Raiffeisenbank Main-Spessart eG",
+      "address": "Rechtenbacher Straße 11, 97816 Lohr a. Main",
+      "website": "www.raiba-msp.de",
+      "platform_website": null,
+      "authorisation_date": "15/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "1ad94c2655580236",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "Volksbank Rhein-Lippe eG",
+      "lei": "529900306OMJF3XB1F61",
+      "head_office_country": "DE",
+      "commercial_name": "Volksbank Rhein-Lippe eG",
+      "address": "Großer Markt 1\n46483 Wesel",
+      "website": "www.volksbank-rhein-lippe.de",
+      "platform_website": null,
+      "authorisation_date": "30/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "cc3c5eeb0dab3103",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "Volksbank Thüringen Mitte eG",
+      "lei": "529900TN5F016CJ77P03",
+      "head_office_country": "DE",
+      "commercial_name": "Volksbank Thüringen Mitte eG",
+      "address": "Meister-Eckehart-Straße 3\n99084 Erfurt",
+      "website": "https://www.volksbank-thueringen-mitte.de/",
+      "platform_website": null,
+      "authorisation_date": "07/01/2027",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "08/12/2026"
         }
       ],
       "source": "esma"
@@ -26423,7 +26595,7 @@
       "head_office_country": "LT",
       "commercial_name": "Simplex / Nuvei",
       "address": "Lvivo g. 37, 09307, Vilnius, Lithuania",
-      "website": "https://simplex.com",
+      "website": "https://simplex.com ; https://www.nuvei.com",
       "platform_website": null,
       "authorisation_date": "16/12/2025",
       "withdrawal_date": null,
@@ -27046,6 +27218,48 @@
           ],
           "comments": "Entity was licensed as a MiFID II entity in 2024",
           "last_update": "10/11/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "3a4be5540b28d593",
+      "competent_authority": "Bank of Lithuania (LSC)",
+      "home_member_state": "LT",
+      "name": "UAB Miqa",
+      "lei": "6488HYN2NH345I38G641",
+      "head_office_country": "LT",
+      "commercial_name": "Miqa",
+      "address": "Lvivo str. 21A, 09313, Vilnius, Lithuania",
+      "website": "https://www.miqa.lt",
+      "platform_website": null,
+      "authorisation_date": "03/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "a. providing custody and administration of crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "07/12/2026"
+        },
+        {
+          "service": "j. providing transfer services for crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "07/12/2026"
         }
       ],
       "source": "esma"
@@ -28180,8 +28394,8 @@
             "ES",
             "SE"
           ],
-          "comments": "The CASP has notified its intention to establish a branch in Germany. The corresponding passporting notification was forwarded to the competent German authorities on 26 October 2026, in accordance with Article 65 of Regulation (EU) 2023/1114 (MiCA).",
-          "last_update": "26/10/2026"
+          "comments": null,
+          "last_update": "25/06/2026"
         },
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients",
@@ -28216,8 +28430,8 @@
             "ES",
             "SE"
           ],
-          "comments": "The CASP has notified its intention to establish a branch in Germany. The corresponding passporting notification was forwarded to the competent German authorities on 26 October 2026, in accordance with Article 65 of Regulation (EU) 2023/1114 (MiCA).",
-          "last_update": "26/10/2026"
+          "comments": null,
+          "last_update": "25/06/2026"
         }
       ],
       "source": "esma"
@@ -34024,7 +34238,7 @@
       "competent_authority": "Malta Financial Services Authority (MFSA)",
       "home_member_state": "MT",
       "name": "Zap (Strike) Europe Limited",
-      "lei": "984500457TABOA3BZ224",
+      "lei": "984500457TAB0A3BZ224",
       "head_office_country": "MT",
       "commercial_name": "Strike",
       "address": "171, \r\nTriq il-Fran, \r\nValletta, \r\nVLT1455,\r\nMalta",
@@ -34069,7 +34283,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "25/06/2026"
+          "last_update": "09/12/2026"
         },
         {
           "service": "c. exchange of crypto-assets for funds",
@@ -34106,7 +34320,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "25/06/2026"
+          "last_update": "09/12/2026"
         },
         {
           "service": "e. execution of orders for crypto-assets on behalf of clients",
@@ -34143,7 +34357,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "25/06/2026"
+          "last_update": "09/12/2026"
         },
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients.",
@@ -34180,7 +34394,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "25/06/2026"
+          "last_update": "09/12/2026"
         }
       ],
       "source": "esma"
@@ -38380,6 +38594,30 @@
           "countries": [],
           "comments": null,
           "last_update": "23/11/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "f0afec867f167785",
+      "competent_authority": "Netherlands Authority for the Financial Markets (AFM)",
+      "home_member_state": "NL",
+      "name": "Hillgate Finance B.V.",
+      "lei": "98450007BXF8A6083F77",
+      "head_office_country": "NL",
+      "commercial_name": "Hillgate Finance B.V, Hillgate Finance",
+      "address": "Keizersgracht 391 A - 1016 EJ Amsterdam - The Netherlands",
+      "website": "https://www.hillgate.com/",
+      "platform_website": null,
+      "authorisation_date": "09/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "(a) providing custody and administration of crypto-assets on behalf of clients; \n(e) execution of orders for crypto-assets on behalf of clients; \n(j) providing transfer services for crypto-assets on behalf of clients.",
+          "countries": [],
+          "comments": null,
+          "last_update": "10/12/2026"
         }
       ],
       "source": "esma"
