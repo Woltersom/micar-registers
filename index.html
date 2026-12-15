@@ -92,6 +92,9 @@ const KPI_ORDER = ["casps", "non_compliant", "emt", "art", "whitepapers"];
     ? t("footer.lastChecked", formatTimestamp(meta.last_checked))
     : t("footer.neverChecked");
 
+  const notice = staleNotice(meta, [...KPI_ORDER, "afm"]);
+  if (notice) grid.parentNode.insertBefore(notice, grid);
+
   for (const key of KPI_ORDER) {
     const count = meta.record_counts ? meta.record_counts[key] : undefined;
     const card = el("a", { class: "card kpi", href: `register.html?type=${key}` }, `

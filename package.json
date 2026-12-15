@@ -1,0 +1,11 @@
+{
+  "name": "micar-registers",
+  "private": true,
+  "description": "Test tooling for the MiCAR register tracker site (no build step; the site itself is plain HTML/JS).",
+  "scripts": {
+    "test": "export SITE_TEST_DATA=\"${SITE_TEST_DATA:-$(mktemp -d)}\" && python3 test_fixtures/run_tests.py && node test_fixtures/test_site.mjs && node test_fixtures/test_changelog.mjs && node test_fixtures/test_i18n_en.mjs && node test_fixtures/test_theme.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

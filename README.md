@@ -60,16 +60,36 @@ De AFM publiceert dit register als een los `.xlsx`-bestand (geen CSV-API zoals E
 `fetch_afm_rows()`/`normalize_afm()` in `fetch_esma.py` gebruiken `openpyxl` om het in te
 lezen. AFM herformatteert dit bestand af en toe (kolomvolgorde, titelregels) — de parser zoekt
 daarom dynamisch naar de rij die begint met "Entity name" in plaats van een vaste rij-offset
-aan te nemen. Is AFM's bestand tijdelijk niet bereikbaar? Dan valt de scraper terug op
-ESMA-only data voor CASPs — dat telt niet mee als "alle bronnen mislukt" en faalt de run dus
-niet.
+aan te nemen. Is AFM's bestand tijdelijk niet bereikbaar (of leeg)? Dan gebruikt de scraper
+ESMA's data plus de AFM-only CASPs uit de vorige snapshot (`_carry_over_afm_records()`), zodat
+die niet onterecht als "verwijderd" en de dag erna als "nieuw" worden gemeld. Dat telt niet mee
+als "alle bronnen mislukt" en faalt de run dus niet.
+
+### Beveiliging tegen kapotte downloads
+
+Een download die niet op het echte register lijkt, wordt geweigerd. De vorige snapshot blijft dan
+staan, er komen geen wijzigingen in de changelog en er gaat geen wijzigingsmelding naar Slack:
+
+- **Ontbrekende kolommen** (`validate_register_rows()`): bijvoorbeeld een HTML-foutpagina van
+  ESMA's WAF of van ScrapingAnt die toch met HTTP 200 terugkomt.
+- **Sterke daling van het aantal records** (`validate_record_count()`): krimpt een register met
+  meer dan de helft in één run (vanaf 20 records), dan wordt dat als kapotte download gezien.
+  Is zo'n daling echt? Draai de workflow dan handmatig met de optie **allow_large_drop** aan.
+
+Een geweigerde of mislukte bron komt in `data/meta.json` terecht (`last_errors` en
+`register_status` met de laatste geslaagde update per register). De site toont dan bij dat
+register (en op het dashboard) een waarschuwing dat de gegevens mogelijk verouderd zijn.
 
 ## Automatisering
 
 `.github/workflows/scrape.yml` draait de scraper eenmaal per dag om 08:00 Nederlandse tijd, en
 via handmatige trigger (`workflow_dispatch`, te vinden onder de "Actions"-tab van de repo). Bij
 een wijziging committeert en pusht de workflow `/data` automatisch — zonder wijziging gebeurt er
-niets (behalve dat `meta.json`'s `last_checked` bijwerkt, ook gecommit).
+niets (behalve dat `meta.json`'s `last_checked` bijwerkt, ook gecommit). Lukt de push na drie
+pogingen niet, dan faalt de workflow (rood in de Actions-tab), zodat dat niet onopgemerkt blijft.
+
+Let op: GitHub start geplande workflows niet altijd op tijd. Bij drukte kan een run uren later
+starten of een dag helemaal overslaan; dat ligt aan GitHub, niet aan de scraper.
 
 GitHub Actions cron kent alleen UTC, geen tijdzones/zomertijd — daarom staan er in `scrape.yml`
 twee cron-regels (`0 7 * 11,12,1,2,3 *` voor de wintermaanden = 08:00 CET, en
@@ -130,13 +150,17 @@ Eenmalige setup:
 3. Zet die URL als GitHub-repository-secret: **Settings → Secrets and variables → Actions →
    New repository secret**, naam `SLACK_WEBHOOK_URL`.
 4. Voeg de link naar de changelog toe als een **knop** op diezelfde "Send a message"-stap
-   (**Add a button** → Button label "Wijzigingsgeschiedenis", Behaviour "Open link", URL
-   `https://novarwo.github.io/micar-registers/changelog.html`) — niet via de `message`-variabele.
+   (**Add a button** → Button label "Changelog", Behaviour "Open link", URL
+   `https://woltersom.github.io/micar-registers/changelog.html`) — niet via de `message`-variabele.
    Slack past mrkdwn (bold/italic/`<url|label>`-links) namelijk alleen toe op tekst die je zelf
    rechtstreeks in Workflow Builder typt of instelt, nooit op de inhoud van een ingevoegde
    variabele (die wordt altijd letterlijk, ongeïnterpreteerd geplakt — vandaar dat die opmaak
    eerder als kale tekens verscheen). Een knop is de native, betrouwbare manier om dit op te
    lossen zonder de volledige URL te tonen. Omdat die URL nooit wijzigt, hoeft dit maar één keer.
+
+Daarnaast stuurt de workflow via dezelfde webhook een aparte melding ("🔧 MiCAR-scraper: status
+van de bronnen gewijzigd") wanneer een bron begint te falen (⚠️) of weer werkt (✅). Een bron die
+dagen achter elkaar faalt, levert dus één melding op, niet elke dag een.
 
 Zonder het `SLACK_WEBHOOK_URL`-secret slaat de workflow de Slack-stap stilzwijgend over
 (`continue-on-error`) — de rest van de scrape/site-update blijft gewoon werken.
@@ -168,6 +192,18 @@ python fetch_esma.py
 ```
 
 Dit vult (of werkt bij) de `data/`-map in de repo-root.
+
+Tests draaien (vereist Python 3.10+ en Node 18+):
+
+```bash
+pip install -r scraper/requirements.txt
+npm install
+npm test
+```
+
+`npm test` draait eerst `test_fixtures/run_tests.py` (scraper, zonder netwerk) en daarna de
+jsdom-tests voor de site. Dezelfde tests draaien automatisch in GitHub Actions
+(`.github/workflows/tests.yml`) bij elke codewijziging.
 
 ## Setup checklist
 
@@ -207,8 +243,9 @@ wordt herkend door dezelfde dienst-iconen als bij ESMA-native CASPs, dat het det
 bij een ESMA-native record), en dat het vergunningstype (vergunning/notificatie/cross-border)
 in dat detailpaneel correct wordt vertaald. Alle checks slagen.
 
-`test_fixtures/` is alleen voor lokale verificatie en hoeft niet mee de deploy in —
-`data/` staat momenteel op lege placeholders totdat de workflow voor het eerst draait.
+`run_tests.py` test ook de beveiliging tegen kapotte downloads: een HTML-foutpagina in plaats
+van de CSV, een sterke daling van het aantal records (en `ALLOW_LARGE_DROP`), een onbereikbaar of
+leeg AFM-register, en dat een foutmelding naar Slack maar één keer per storing gaat.
 
 ## Data-attributie
 

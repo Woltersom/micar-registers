@@ -1,0 +1,42 @@
+name: Tests
+
+# Runs the scraper tests (test_fixtures/run_tests.py) and the jsdom
+# front-end tests (test_fixtures/*.mjs) on every code change. The daily data
+# commits from scrape.yml only touch data/, so they don't trigger this.
+on:
+  push:
+    paths-ignore:
+      - 'data/**'
+  pull_request:
+    paths-ignore:
+      - 'data/**'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          pip install -r scraper/requirements.txt
+          npm ci
+
+      - name: Run tests
+        run: npm test

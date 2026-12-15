@@ -4,6 +4,14 @@
 import { JSDOM } from "jsdom";
 import fs from "fs";
 
+// Fixture data written by run_tests.py (run that first, with the same
+// SITE_TEST_DATA value - `npm test` does both).
+const SITE_TEST_DATA = process.env.SITE_TEST_DATA;
+if (!SITE_TEST_DATA) {
+  console.error("Set SITE_TEST_DATA to the folder run_tests.py wrote its fixture data to (or run `npm test`).");
+  process.exit(1);
+}
+
 const dom = new JSDOM("<!DOCTYPE html><body></body>", { url: "http://localhost/register.html?type=casps", runScripts: "dangerously" });
 const { window } = dom;
 global.window = window;
@@ -24,13 +32,13 @@ window.document.body.appendChild(scriptEl);
 // const/let declarations in a classic <script> don't attach to `window` - bridge
 // them explicitly so this harness (running as a separate ES module) can reach them.
 const bridge = window.document.createElement("script");
-bridge.textContent = "window.__b = { REGISTERS, renderRegisterTable, openDetail, cleanServiceLabel, expandCaspServiceEntries, CASP_SERVICES, extractServiceCode, extractServiceCodes, countryName, parseEsmaDate, t, getLang, setLang, buildDropdownFilter, authorityCell, shortAuthority, statusLabel, changelogTypeLabel, changelogItemHtml, authorisationTypeLabel };";
+bridge.textContent = "window.__b = { REGISTERS, renderRegisterTable, openDetail, cleanServiceLabel, expandCaspServiceEntries, CASP_SERVICES, extractServiceCode, extractServiceCodes, countryName, parseEsmaDate, t, getLang, setLang, buildDropdownFilter, authorityCell, shortAuthority, statusLabel, changelogTypeLabel, changelogItemHtml, authorisationTypeLabel, staleNotice };";
 window.document.body.appendChild(bridge);
 
 const {
   REGISTERS, renderRegisterTable, openDetail, cleanServiceLabel, expandCaspServiceEntries, CASP_SERVICES,
   extractServiceCode, extractServiceCodes, countryName, parseEsmaDate, t, getLang, setLang, buildDropdownFilter, authorityCell,
-  shortAuthority, statusLabel, changelogTypeLabel, changelogItemHtml, authorisationTypeLabel,
+  shortAuthority, statusLabel, changelogTypeLabel, changelogItemHtml, authorisationTypeLabel, staleNotice,
 } = window.__b;
 
 let failures = 0;
@@ -125,7 +133,7 @@ check("authorityCell renders the full name as plain text when there's no bracket
 
 // --- render each register with real fixture data ---
 for (const key of Object.keys(REGISTERS)) {
-  const data = JSON.parse(fs.readFileSync(`/tmp/site_test_data/data/${REGISTERS[key].file}.json`, "utf-8"));
+  const data = JSON.parse(fs.readFileSync(`${SITE_TEST_DATA}/data/${REGISTERS[key].file}.json`, "utf-8"));
   const root = document.createElement("div");
   document.body.appendChild(root);
   let threw = null;
@@ -249,7 +257,7 @@ for (const key of Object.keys(REGISTERS)) {
 // against the 6 ESMA-native CASPs.json fixture rows - filter out the
 // AFM-merged BTC Direct row (covered separately above) so they stay decoupled
 // from that merge and keep testing the original ESMA-only behaviour untouched.
-const caspsData = JSON.parse(fs.readFileSync("/tmp/site_test_data/data/casps.json", "utf-8"));
+const caspsData = JSON.parse(fs.readFileSync(`${SITE_TEST_DATA}/data/casps.json`, "utf-8"));
 caspsData.records = caspsData.records.filter((r) => r.source !== "afm");
 const caspsRoot = window.document.createElement("div");
 window.document.body.appendChild(caspsRoot);
@@ -498,6 +506,18 @@ check("Reset filters clears the Diensten chip selection", chipsBtn.querySelector
 
   fakeNav.remove();
 }
+
+// --- Stale-data warning (meta.json's last_errors / register_status) -----
+check("staleNotice: nothing shown when no source failed", staleNotice({ record_counts: {} }, ["casps", "afm"]) === null);
+const staleMeta = {
+  last_errors: { casps: "403 Forbidden", afm: "timeout" },
+  register_status: { casps: { last_success: "2026-12-01T07:00:00+00:00", error: "403 Forbidden" } },
+};
+const staleEl = staleNotice(staleMeta, ["casps", "afm"]);
+check("staleNotice: shows one line per failed source (CASPs + AFM)", staleEl && staleEl.querySelectorAll("p").length === 2);
+check("staleNotice: names the register and the date of its last successful update",
+  staleEl && staleEl.textContent.includes(REGISTERS.casps.label) && staleEl.textContent.includes("2026"));
+check("staleNotice: only reports the sources it's asked about", staleNotice(staleMeta, ["emt"]) === null);
 
 console.log(failures === 0 ? "\nALL SITE TESTS PASSED" : `\n${failures} SITE TEST(S) FAILED`);
 process.exit(failures ? 1 : 0);
