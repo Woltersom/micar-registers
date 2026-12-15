@@ -1310,7 +1310,7 @@ def run(
     #
     # The summary shows per-register COUNTS ("🆕 3 nieuwe CASPs"), not one line
     # per entity, so the message stays short however many records changed.
-    # Which entities changed is one click away via the "Wijzigingsgeschiedenis"
+    # Which entities changed is one click away via the "Changelog"
     # button on the Slack message (see README.md's "Slack-meldingen" section).
     #
     # error_summary is only non-empty when the set of failing sources CHANGED
