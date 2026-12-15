@@ -112,6 +112,9 @@ if (!config) {
       ? t("footer.lastChecked", formatTimestamp(meta.last_checked))
       : t("footer.neverChecked");
 
+    const notice = staleNotice(meta, type === "casps" ? ["casps", "afm"] : [type]);
+    if (notice) root.parentNode.insertBefore(notice, root);
+
     try {
       // Record count + "last generated" used to also repeat as a subtitle
       // right under the page title - redundant with the toolbar's own

@@ -170,6 +170,12 @@ const TRANSLATIONS = {
       sourceAnd: " en ",
       sourceLinkTextAfm: "AFM Cryptoregister",
     },
+    staleNotice: {
+      register: (label, since) => since
+        ? `Let op: ${label} kon bij de laatste controle niet worden bijgewerkt. De getoonde gegevens zijn van ${since}.`
+        : `Let op: ${label} kon bij de laatste controle niet worden bijgewerkt. De getoonde gegevens zijn mogelijk verouderd.`,
+      afm: "Let op: het AFM-cryptoregister kon bij de laatste controle niet worden opgehaald. CASPs die alleen bij de AFM staan, zijn mogelijk verouderd.",
+    },
     badges: { added: "Nieuw", changed: "Gewijzigd", removed: "Verwijderd" },
     misc: { unknownValue: "onbekend", fetchError: (path, status) => `Kon ${path} niet laden (${status})` },
     easterEgg: {
@@ -308,6 +314,12 @@ const TRANSLATIONS = {
       sourceLinkText: "ESMA Interim MiCA Register",
       sourceAnd: " and ",
       sourceLinkTextAfm: "AFM Crypto register",
+    },
+    staleNotice: {
+      register: (label, since) => since
+        ? `Note: ${label} could not be updated during the last check. The data shown is from ${since}.`
+        : `Note: ${label} could not be updated during the last check. The data shown may be out of date.`,
+      afm: "Note: the AFM crypto register could not be fetched during the last check. CASPs listed only by the AFM may be out of date.",
     },
     badges: { added: "New", changed: "Changed", removed: "Removed" },
     misc: { unknownValue: "unknown", fetchError: (path, status) => `Could not load ${path} (${status})` },

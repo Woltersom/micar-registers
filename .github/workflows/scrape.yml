@@ -19,7 +19,12 @@ on:
     # express "local wall-clock time" here.
     - cron: '0 7 * 11,12,1,2,3 *'
     - cron: '0 6 * 4,5,6,7,8,9,10 *'
-  workflow_dispatch: {}   # allows manually triggering a run from the Actions tab
+  workflow_dispatch:      # allows manually triggering a run from the Actions tab
+    inputs:
+      allow_large_drop:
+        description: "Accept a register shrinking by more than half in one run (only when that drop is real)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -53,9 +58,13 @@ jobs:
           # runner - see README.md for how to get a free ScrapingAnt API key
           # and add it as a repository secret).
           SCRAPINGANT_API_KEY: ${{ secrets.SCRAPINGANT_API_KEY }}
+          ALLOW_LARGE_DROP: ${{ inputs.allow_large_drop && '1' || '' }}
         run: python scraper/fetch_esma.py
 
       - name: Commit data changes (if any)
+        # Also runs when the scraper exited non-zero (every register failed):
+        # meta.json then records the errors, so the site can show a warning.
+        if: ${{ !cancelled() && (steps.scrape.outcome == 'success' || steps.scrape.outcome == 'failure') }}
         # Every run rewrites each register's generated_at + meta.json's
         # last_checked to "now" for freshness, so there's *always* something
         # to commit here — that's expected and separate from whether ESMA's
@@ -72,11 +81,19 @@ jobs:
             # main may have moved (e.g. someone manually uploaded a file via the
             # GitHub web UI) between checkout and this push, so rebase onto the
             # latest remote commit first. Retry a few times in case of a race.
+            pushed=false
             for i in 1 2 3; do
-              git pull --rebase origin main && git push && break
+              if git pull --rebase origin main && git push; then
+                pushed=true
+                break
+              fi
               echo "Push attempt $i failed, retrying..."
               sleep 5
             done
+            if [ "$pushed" != true ]; then
+              echo "::error::Could not push the data update after 3 attempts."
+              exit 1
+            fi
           fi
 
       - name: Notify Slack on new data
@@ -124,4 +141,25 @@ jobs:
             --arg count "$CHANGE_COUNT" \
             --arg summary "$CHANGE_SUMMARY" \
             '{message: ("📋 MiCAR-register bijgewerkt — " + $count + " wijziging(en)\n\n" + $summary)}')
+          curl -sf -X POST -H 'Content-type: application/json' --data "$PAYLOAD" "$SLACK_WEBHOOK_URL"
+
+      - name: Notify Slack on fetch errors / recovery
+        # Only fires when the set of failing sources changed since the last run
+        # (a new failure, or a recovery) - see summarize_error_changes_nl() in
+        # fetch_esma.py - so a source that stays broken gives one alert, not
+        # one every day. A failed source keeps its previous snapshot on the
+        # site; the site shows a warning for it (meta.json's register_status).
+        if: ${{ !cancelled() && steps.scrape.outputs.error_summary != '' }}
+        continue-on-error: true
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          ERROR_SUMMARY: ${{ steps.scrape.outputs.error_summary }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ] || [ -z "$(echo "$ERROR_SUMMARY" | tr -d '[:space:]')" ]; then
+            echo "Nothing to send."
+            exit 0
+          fi
+          PAYLOAD=$(jq -n \
+            --arg summary "$ERROR_SUMMARY" \
+            '{message: ("🔧 MiCAR-scraper: status van de bronnen gewijzigd\n\n" + $summary)}')
           curl -sf -X POST -H 'Content-type: application/json' --data "$PAYLOAD" "$SLACK_WEBHOOK_URL"

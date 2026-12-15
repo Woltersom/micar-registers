@@ -10,9 +10,15 @@ aren't in ESMA's export yet (see merge_esma_and_afm_casps) - AFM tends to
 list a Dutch CASP's new service/authorisation before ESMA's slower, EU-wide
 export catches up, so there's no separate "AFM register" on the site.
 
-Designed to run hourly via GitHub Actions. ESMA itself only republishes the
-interim register on a weekly basis, so most runs will find "no change" -
-that is expected, not a bug.
+Designed to run once a day via GitHub Actions (see .github/workflows/scrape.yml).
+ESMA itself only republishes the interim register on a weekly basis, so most
+runs will find "no change" - that is expected, not a bug.
+
+Safety guards (see validate_register_rows and _carry_over_afm_records): a
+download that doesn't look like the real register (missing columns, or far
+fewer records than last time) is rejected and the previous snapshot is kept,
+so a WAF/proxy error page can never wipe a register and trigger a flood of
+spurious "removed" + "added" notifications.
 
 Source:
 https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica
@@ -133,6 +139,62 @@ def parse_csv_text(text: str) -> list[dict]:
 
 def fetch_csv(register_code: str) -> list[dict]:
     return parse_csv_text(fetch_csv_text(register_code))
+
+
+# --------------------------------------------------------------------------
+# Download sanity checks
+# --------------------------------------------------------------------------
+
+# Columns every real export of a register carries. If a download parses into
+# rows that lack these, it isn't the register (e.g. an HTML error page from
+# ESMA's WAF or the ScrapingAnt proxy that still came back as HTTP 200).
+REQUIRED_COLUMNS = {
+    "whitepapers": {"ae_lei_name", "ae_competentAuthority", "wp_url"},
+    "art": {"ae_lei_name", "ae_competentAuthority", "wp_url"},
+    "emt": {"ae_lei_name", "ae_competentAuthority", "wp_url"},
+    "casps": {"ae_lei_name", "ae_competentAuthority", "ac_serviceCode"},
+    "non_compliant": {"ae_lei_name", "ae_competentAuthority", "ae_decision_date"},
+}
+
+# A register that shrinks by more than this fraction in one run is treated as
+# a broken download rather than real removals - registers only ever lose a
+# handful of entries at a time. Only applies once a register has at least
+# MIN_RECORDS_FOR_DROP_CHECK records, so tiny registers can still shrink
+# normally. Set ALLOW_LARGE_DROP=1 (a manual workflow_dispatch input) to
+# accept a genuine large drop once.
+MAX_DROP_FRACTION = 0.5
+MIN_RECORDS_FOR_DROP_CHECK = 20
+
+
+class SuspiciousDataError(ValueError):
+    """Raised when downloaded data doesn't look like the real register."""
+
+
+def validate_register_rows(register: str, rows: list[dict]) -> None:
+    """Rejects rows that can't be a real export of `register` (raises
+    SuspiciousDataError). An empty result is allowed here; the record-count
+    check in validate_record_count() catches a register that suddenly went
+    empty."""
+    if not rows:
+        return
+    missing = REQUIRED_COLUMNS.get(register, set()) - set(rows[0].keys())
+    if missing:
+        raise SuspiciousDataError(
+            f"download is missing expected column(s) {sorted(missing)} - probably an error page, not the register"
+        )
+
+
+def validate_record_count(register: str, previous_count: int, current_count: int) -> None:
+    """Rejects a sudden large drop in record count (raises SuspiciousDataError)."""
+    if os.environ.get("ALLOW_LARGE_DROP") == "1":
+        return
+    if previous_count < MIN_RECORDS_FOR_DROP_CHECK:
+        return
+    if current_count < previous_count * (1 - MAX_DROP_FRACTION):
+        raise SuspiciousDataError(
+            f"record count dropped from {previous_count} to {current_count} - refusing to overwrite "
+            f"(re-run with ALLOW_LARGE_DROP=1 if this drop is real)"
+        )
 
 
 # --------------------------------------------------------------------------
@@ -646,7 +708,7 @@ def _gleif_lookup_lei(name: str | None, country: str | None, fetcher=requests.ge
     candidates, a wrong/expired entity) returns None rather than guessing.
 
     Network failures, timeouts, and unexpected response shapes are swallowed
-    here and turned into None: a GLEIF outage should never fail the hourly
+    here and turned into None: a GLEIF outage should never fail the daily
     scrape or block the rest of the CASPs merge, it just means this one
     entity's LEI stays "unknown" a bit longer, same as before this feature
     existed. `fetcher` is injectable so tests never hit the real network."""
@@ -833,6 +895,23 @@ def merge_esma_and_afm_casps(
         merged.append({**mapped, "source": "afm"})
 
     return merged
+
+
+def _carry_over_afm_records(merged_esma: list[dict], previous_merged: dict[str, dict]) -> list[dict]:
+    """Used when AFM's register couldn't be fetched this run. Without it, every
+    AFM-only CASP from the previous snapshot would vanish from data/casps.json
+    (and be reported as "removed"), only to come back as "added" on the next
+    successful run. So keep each previously AFM-sourced record as-is, unless
+    ESMA's own export now covers the same entity."""
+    esma_keys = {key for rec in merged_esma for key in _casps_match_keys(rec)}
+    carried = []
+    for rec in previous_merged.values():
+        if rec.get("source") != "afm":
+            continue
+        if any(key in esma_keys for key in _casps_match_keys(rec)):
+            continue
+        carried.append(rec)
+    return carried
 
 
 NORMALIZERS: dict[str, Callable[[list[dict]], list[dict]]] = {
@@ -1094,147 +1173,196 @@ def diff_records(register: str, previous: dict[str, dict], current: list[dict]) 
     return changes
 
 
-def run(fetcher: Callable[[str], list[dict]] = fetch_csv) -> int:
-    """Runs one full scrape cycle. `fetcher` is injectable for tests."""
+# Display names for the error/recovery Slack message (see run()). "afm" is the
+# AFM crypto register, which feeds into CASPs rather than being a register of
+# its own.
+SOURCE_LABEL_NL = {**REGISTER_LABEL_PLURAL_NL, "afm": "AFM-cryptoregister"}
+
+
+def _load_json(path: Path, default):
+    if not path.exists():
+        return default
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _write_json(path: Path, data) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def _short_error(exc: Exception) -> str:
+    """One-line error text for meta.json / Slack - ScrapingAnt/requests errors
+    can otherwise carry the full request URL, including the API key."""
+    text = str(exc).splitlines()[0] if str(exc) else exc.__class__.__name__
+    text = re.sub(r"x-api-key=[^&\s]+", "x-api-key=***", text)
+    return text[:300]
+
+
+def run(
+    fetcher: Callable[[str], list[dict]] = fetch_csv,
+    afm_fetcher: Callable[[], list[tuple]] = fetch_afm_rows,
+    gleif_lookup=_gleif_lookup_lei,
+) -> int:
+    """Runs one full scrape cycle. `fetcher`, `afm_fetcher` and `gleif_lookup`
+    are injectable so tests never touch the network."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    meta_path = DATA_DIR / "meta.json"
+    meta = _load_json(meta_path, {})
+    previous_errors: dict[str, str] = meta.get("last_errors") or {}
+
     all_changes: list[dict] = []
-    counts: dict[str, int] = {}
+    # Start from the last known counts, so a register that fails this run
+    # keeps showing its last known size instead of disappearing from meta.json.
+    counts: dict[str, int] = dict(meta.get("record_counts") or {})
+    register_status: dict[str, dict] = dict(meta.get("register_status") or {})
     errors: dict[str, str] = {}
 
     for register, code in SOURCES.items():
+        status = dict(register_status.get(register) or {})
         try:
             rows = fetcher(code)
+            validate_register_rows(register, rows)
+            previous = load_previous(register)
+            current = NORMALIZERS[register](rows)
+            validate_record_count(register, len(previous), len(current))
         except Exception as exc:  # one register failing shouldn't kill the whole run
-            errors[register] = str(exc)
-            print(f"[warn] failed to fetch {register} ({code}): {exc}", file=sys.stderr)
+            errors[register] = _short_error(exc)
+            status["error"] = errors[register]
+            register_status[register] = status
+            print(f"[warn] {register} ({code}) not updated, keeping previous snapshot: {errors[register]}", file=sys.stderr)
             continue
-
-        previous = load_previous(register)
-        current = NORMALIZERS[register](rows)
 
         if register == "casps":
             # AFM's own crypto register tends to list a Dutch CASP's new
             # service/authorisation before ESMA's slower, EU-wide export
             # does - fold it in here rather than as a separate register
             # (see merge_esma_and_afm_casps). AFM being unreachable
-            # shouldn't fail the run - just fall back to ESMA-only data.
+            # shouldn't fail the run - fall back to ESMA's data plus the
+            # AFM-only records from the previous snapshot.
             try:
-                afm_rows = fetch_afm_rows()
-                afm_current = normalize_afm(afm_rows)
-                current = merge_esma_and_afm_casps(current, afm_current, previous)
+                afm_current = normalize_afm(afm_fetcher())
+                if not afm_current:
+                    raise SuspiciousDataError("AFM register parsed to 0 entities")
+                current = merge_esma_and_afm_casps(current, afm_current, previous, gleif_lookup=gleif_lookup)
             except Exception as exc:
-                print(f"[warn] failed to fetch/merge AFM register: {exc}", file=sys.stderr)
-                # No AFM reading available this run to cross-check against,
-                # but still worth a GLEIF-by-name fallback for an ESMA LEI
-                # that's malformed on its own - and "_raw_lei" must be
-                # stripped here too, same as inside merge_esma_and_afm_casps()
-                # itself, since it's scratch data that should never reach
-                # data/casps.json.
+                errors["afm"] = _short_error(exc)
+                print(f"[warn] failed to fetch/merge AFM register, keeping previous AFM-only records: {errors['afm']}", file=sys.stderr)
+                # Still worth a GLEIF-by-name fallback for an ESMA LEI that's
+                # malformed on its own - and "_raw_lei" must be stripped here
+                # too, since it's scratch data that never reaches casps.json.
                 current = [
                     {
                         **{k: v for k, v in rec.items() if k != "_raw_lei"},
-                        "lei": _reconcile_lei(_raw_lei_of(rec), None, rec.get("name"), rec.get("head_office_country")),
+                        "lei": _reconcile_lei(_raw_lei_of(rec), None, rec.get("name"),
+                                              rec.get("head_office_country"), gleif_lookup=gleif_lookup),
                         "source": "esma",
                     }
                     for rec in current
                 ]
+                current += _carry_over_afm_records(current, previous)
 
         changes = diff_records(register, previous, current)
         all_changes.extend(changes)
         counts[register] = len(current)
+        register_status[register] = {"last_success": now, "error": None}
 
-        out_path = DATA_DIR / f"{register}.json"
-        with out_path.open("w", encoding="utf-8") as f:
-            json.dump(
-                {"register": register, "generated_at": now, "records": current},
-                f, ensure_ascii=False, indent=2,
-            )
+        _write_json(DATA_DIR / f"{register}.json", {"register": register, "generated_at": now, "records": current})
 
         if changes:
             print(f"[info] {register}: {len(changes)} change(s), {len(current)} total record(s)")
         else:
             print(f"[info] {register}: no change ({len(current)} records)")
 
-    meta_path = DATA_DIR / "meta.json"
-    meta = {}
-    if meta_path.exists():
-        with meta_path.open(encoding="utf-8") as f:
-            meta = json.load(f)
+    if "casps" in errors and "afm" in previous_errors:
+        # AFM is only fetched when ESMA's CASPs download worked, so it wasn't
+        # tried this run - keep its earlier error rather than reporting it
+        # as recovered.
+        errors["afm"] = previous_errors["afm"]
+
     meta["last_checked"] = now
-    meta["record_counts"] = counts
+    meta["record_counts"] = {register: counts[register] for register in SOURCES if register in counts}
+    meta["register_status"] = register_status
     if errors:
         meta["last_errors"] = errors
     else:
         meta.pop("last_errors", None)
     if all_changes:
         meta["last_change_at"] = now
-    with meta_path.open("w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
+    _write_json(meta_path, meta)
 
     changelog_path = HISTORY_DIR / "changelog.json"
-    changelog = []
-    if changelog_path.exists():
-        with changelog_path.open(encoding="utf-8") as f:
-            changelog = json.load(f)
+    changelog = _load_json(changelog_path, [])
     for change in all_changes:
         changelog.append({**change, "timestamp": now})
-    with changelog_path.open("w", encoding="utf-8") as f:
-        json.dump(changelog, f, ensure_ascii=False, indent=2)
+    _write_json(changelog_path, changelog)
 
     print(f"[info] done - {len(all_changes)} total change(s) across all registers")
 
     # Every run rewrites each register's `generated_at` to "now", so a git
     # diff on data/ is never empty even when ESMA's actual content didn't
     # change - that's just freshness bookkeeping, not "new data". Expose the
-    # real, record-level change count (and a per-register new/changed/removed
-    # breakdown) as a GitHub Actions step output, so the workflow can both
-    # gate its Slack notification on genuinely new results instead of every
-    # successful run, and say *what kind* of change happened per register.
+    # real, record-level change count as GitHub Actions step outputs, so the
+    # workflow only sends a Slack message for genuinely new results.
     #
-    # This used to be one line per changed *entity* (name + a description of
-    # what changed), capped at 20 lines with a "+N andere wijziging(en)"
-    # remainder - a single busy scrape (e.g. the very first run, which floods
-    # the changelog with an "added" entry for every existing record) could
-    # otherwise produce dozens of near-identical lines. User-requested
-    # redesign: show per-register COUNTS instead - "🆕 3 nieuwe CASPs" rather
-    # than 3 separate named lines - so the message stays short and scannable
-    # regardless of how many records changed. Which specific entities changed,
-    # and what changed on them, is still one click away via the "Changelog"
-    # button on the Slack message (see README.md's "Slack-meldingen" section)
-    # or the site's own changelog page - it's just no longer duplicated inline
-    # here. Since at most 3 lines (added/changed/removed) per register across
-    # 5 registers, this is inherently short - no truncation needed.
+    # The summary shows per-register COUNTS ("🆕 3 nieuwe CASPs"), not one line
+    # per entity, so the message stays short however many records changed.
+    # Which entities changed is one click away via the "Wijzigingsgeschiedenis"
+    # button on the Slack message (see README.md's "Slack-meldingen" section).
+    #
+    # error_summary is only non-empty when the set of failing sources CHANGED
+    # since the previous run (a new failure, or a recovery) - so a source that
+    # stays broken for days gives one alert, not one every day.
     github_output = os.environ.get("GITHUB_OUTPUT")
     if github_output:
-        TYPE_EMOJI = {"added": "🆕", "changed": "✏️", "removed": "❌"}
-        counts = {register: {"added": 0, "changed": 0, "removed": 0} for register in REGISTER_PRIORITY}
-        for c in all_changes:
-            counts[c["register"]][c["type"]] += 1
-
-        summary_lines = []
-        for register in sorted(REGISTER_PRIORITY, key=REGISTER_PRIORITY.get):
-            for change_type in ("added", "changed", "removed"):
-                n = counts[register][change_type]
-                if n == 0:
-                    # Only mention what's applicable - a register with zero
-                    # activity this run (e.g. ART, still empty in practice)
-                    # gets no lines at all, not "0 nieuwe ART-uitgevers".
-                    continue
-                label = REGISTER_LABEL_SINGULAR_NL[register] if n == 1 else REGISTER_LABEL_PLURAL_NL[register]
-                summary_lines.append(f"{TYPE_EMOJI[change_type]} {n} {CHANGE_TYPE_ADJECTIVE_NL[change_type]} {label}")
-
+        summary_lines = summarize_changes_nl(all_changes)
+        error_lines = summarize_error_changes_nl(previous_errors, errors)
         with open(github_output, "a", encoding="utf-8") as f:
             f.write(f"real_changes={len(all_changes)}\n")
             f.write("change_summary<<EOF\n")
             f.write("\n".join(summary_lines) + "\n")
             f.write("EOF\n")
+            f.write("error_summary<<EOF\n")
+            f.write("\n".join(error_lines) + "\n")
+            f.write("EOF\n")
 
-    if len(errors) == len(SOURCES):
+    esma_failures = [register for register in SOURCES if register in errors]
+    if len(esma_failures) == len(SOURCES):
         return 1  # every single register failed - a real failure, not "no change"
     return 0
+
+
+def summarize_changes_nl(all_changes: list[dict]) -> list[str]:
+    """Per-register count lines for the Slack message, in REGISTER_PRIORITY
+    order, e.g. "🆕 3 nieuwe CASPs". Registers without activity get no line."""
+    type_emoji = {"added": "🆕", "changed": "✏️", "removed": "❌"}
+    per_register = {register: {"added": 0, "changed": 0, "removed": 0} for register in REGISTER_PRIORITY}
+    for c in all_changes:
+        per_register[c["register"]][c["type"]] += 1
+
+    lines = []
+    for register in sorted(REGISTER_PRIORITY, key=REGISTER_PRIORITY.get):
+        for change_type in ("added", "changed", "removed"):
+            n = per_register[register][change_type]
+            if n == 0:
+                continue
+            label = REGISTER_LABEL_SINGULAR_NL[register] if n == 1 else REGISTER_LABEL_PLURAL_NL[register]
+            lines.append(f"{type_emoji[change_type]} {n} {CHANGE_TYPE_ADJECTIVE_NL[change_type]} {label}")
+    return lines
+
+
+def summarize_error_changes_nl(previous_errors: dict[str, str], errors: dict[str, str]) -> list[str]:
+    """Slack lines for sources that started failing or recovered this run.
+    Empty when nothing changed, so an ongoing failure is reported only once."""
+    lines = []
+    for source in sorted(errors.keys() - previous_errors.keys()):
+        lines.append(f"⚠️ {SOURCE_LABEL_NL.get(source, source)} niet bijgewerkt: {errors[source]}")
+    for source in sorted(previous_errors.keys() - errors.keys()):
+        lines.append(f"✅ {SOURCE_LABEL_NL.get(source, source)} weer bijgewerkt")
+    return lines
 
 
 def main() -> None:

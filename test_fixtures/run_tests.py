@@ -3,7 +3,12 @@
 Local test harness for scraper/fetch_esma.py — validates the parsing/grouping/diff
 logic against real ESMA CSV excerpts, without making any network calls.
 
-Not part of the shipped repo; lives in test_fixtures/ for one-off local verification.
+Runs in CI (.github/workflows/tests.yml) and locally:
+
+    python test_fixtures/run_tests.py
+
+Writes the fixture data after the first runs to $SITE_TEST_DATA (default: a
+temp dir) so the jsdom front-end tests (test_site.mjs) can render it.
 """
 import json
 import os
@@ -40,6 +45,37 @@ def fake_fetcher(register_code: str):
     return fe.parse_csv_text(text)
 
 
+# A minimal AFM register export (the rows after the "Entity name" header -
+# see fetch_afm_rows()). BTC Direct is AFM-only (not in the ESMA CASPS
+# fixture), so it gets merged into casps.json with source "afm".
+AFM_ROWS = [
+    (
+        "BTC Direct Europe B.V.", "41000009", "Authorisation (art. 63 MiCAR)", "The Netherlands",
+        None, None, None,
+        "(c) exchange of crypto-assets for funds;\n(d) exchange of crypto-assets for other crypto-assets;\n"
+        "(j) providing transfer services for crypto-assets on behalf of clients",
+        "BTC Direct", "724500TESTBTCDIRECT1", "Sportstraat 1, Utrecht",
+        "https://btcdirect.eu", "Outgoing to: BE, DE, FR", None,
+    ),
+]
+
+
+def fake_afm_fetcher():
+    return list(AFM_ROWS)
+
+
+def failing_afm_fetcher():
+    raise ConnectionError("AFM unreachable (simulated)")
+
+
+def no_gleif(name, country):
+    return None
+
+
+def run_scrape(fetcher, afm_fetcher=fake_afm_fetcher):
+    return fe.run(fetcher=fetcher, afm_fetcher=afm_fetcher, gleif_lookup=no_gleif)
+
+
 def reset_data_dir():
     if fe.DATA_DIR.exists():
         shutil.rmtree(fe.DATA_DIR)
@@ -64,6 +100,12 @@ def check(label, condition):
         failures += 1
 
 
+def read_output_block(github_output_path: Path, name: str) -> list[str]:
+    text = github_output_path.read_text(encoding="utf-8")
+    block = text.split(f"{name}<<EOF\n", 1)[1].split("\nEOF\n", 1)[0]
+    return block.split("\n")
+
+
 def read_change_summary(github_output_path: Path) -> list[str]:
     """Parses the change_summary<<EOF ... EOF heredoc block run() writes to
     $GITHUB_OUTPUT (the same format GitHub Actions itself expects) back into
@@ -74,27 +116,13 @@ def read_change_summary(github_output_path: Path) -> list[str]:
     return block.split("\n")
 
 
-# Each summary line now reads "<emoji> <name> (<Register label>)[ — detail]"
-# (see run()'s github_output block) instead of the old "register: name -> ..."
-# prefix - this reverse-lookup lets tests recover the register key from the
-# "(Label)" tag without hardcoding the emoji/formatting. No surrounding
-# underscores: Slack Workflow Builder doesn't render *bold*/_italic_ markup
-# from a webhook variable, so it was dropped from the real output too.
-LABEL_TO_REGISTER = {v: k for k, v in fe.REGISTER_LABELS_NL.items()}
-
-
-def line_register(line: str) -> str | None:
-    m = re.search(r"\(([^)]+)\)", line)
-    return LABEL_TO_REGISTER.get(m.group(1)) if m else None
-
-
 failures = 0
 
 print("=== Run 1: first scrape (empty data dir) ===")
 reset_data_dir()
 github_output_1 = _TMP / "github_output_run1.txt"
 os.environ["GITHUB_OUTPUT"] = str(github_output_1)
-rc = fe.run(fetcher=fake_fetcher)
+rc = run_scrape(fake_fetcher)
 check("exit code 0", rc == 0)
 
 casps = load("casps")
@@ -114,7 +142,10 @@ check("Trade Republic Bank grouped to 4 services", len(trade_republic["services"
 stratos = find(casps, "Stratos Europe Ltd")
 check("Stratos Europe Ltd status withdrawn (has end date)", stratos["status"] == "withdrawn")
 
-check("CASPs: 6 unique entities from 11 sample rows", len(casps) == 6)
+check("CASPs: 6 unique ESMA entities from 11 sample rows", len([c for c in casps if c["source"] == "esma"]) == 6)
+btc_direct = find(casps, "BTC Direct Europe B.V.")
+check("AFM-only BTC Direct merged into CASPs with source 'afm'", btc_direct["source"] == "afm")
+check("AFM services rewritten to ESMA's 'x. desc' shape", [s_["service"][:2] for s_ in btc_direct["services"]] == ["c.", "d.", "j."])
 
 allunity = find(emt, "AllUnity GmbH")
 check("AllUnity GmbH grouped to 3 whitepapers", len(allunity["whitepapers"]) == 3)
@@ -145,28 +176,27 @@ total_records = len(casps) + len(emt) + len(art) + len(whitepapers) + len(ncasp)
 added = [c for c in changelog if c["type"] == "added"]
 check(f"changelog: {total_records} 'added' entries on first run", len(added) == total_records)
 
-# Slack summary priority ordering: CASPs first, then EMT, ART, Whitepapers,
-# Non-compliant last (art has 0 records in the fixture, so no "art:" lines
-# appear at all - that's expected, not a gap in the check).
+# Slack summary: per-register counts, CASPs first, then EMT, Whitepapers,
+# Non-compliant (ART has 0 records in the fixture, so no ART line).
 summary_1 = read_change_summary(github_output_1)
-register_order_seen = []
-for line in summary_1:
-    # line_register() returns None for the "... en N andere wijziging(en)"
-    # truncation footer (MAX_SUMMARY_LINES cut Run 1's detail lines down to 20) -
-    # it carries no "(Label)" tag, so it's simply skipped here.
-    reg = line_register(line)
-    if reg and reg not in register_order_seen:
-        register_order_seen.append(reg)
-check("Slack summary: registers appear in priority order (casps, emt, whitepapers, non_compliant - art has 0 records)",
-      register_order_seen == ["casps", "emt", "whitepapers", "non_compliant"])
-check("Slack summary: all 6 CASPs lines come before the first EMT line",
-      summary_1.index(next(l for l in summary_1 if line_register(l) == "emt")) == 6)
+check("Slack summary run 1: one count line per register with activity, in priority order",
+      summary_1 == ["🆕 7 nieuwe CASPs", "🆕 7 nieuwe EMT-uitgevers", "🆕 5 nieuwe whitepapers",
+                    "🆕 5 nieuwe non-compliant entiteiten"])
+check("No error summary when every source worked", read_output_block(github_output_1, "error_summary") == [""])
 
 print("\n=== Run 2: identical data again (should report zero changes) ===")
-rc = fe.run(fetcher=fake_fetcher)
+rc = run_scrape(fake_fetcher)
 check("exit code 0", rc == 0)
 changelog2 = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
 check("changelog unchanged after identical re-run", len(changelog2) == len(changelog))
+
+# Snapshot for the jsdom front-end tests (test_site.mjs), which expect the
+# fixture state as it is after the first runs.
+SITE_TEST_DATA = Path(os.environ.get("SITE_TEST_DATA") or (_TMP / "site_test_data"))
+if SITE_TEST_DATA.exists():
+    shutil.rmtree(SITE_TEST_DATA)
+shutil.copytree(fe.DATA_DIR, SITE_TEST_DATA / "data")
+print(f"[info] fixture data for test_site.mjs written to {SITE_TEST_DATA}")
 
 print("\n=== Run 3: mutate one CASP (new service added) + remove one CASP row + add a brand-new CASP ===")
 casps_text = FILES["CASPS"].read_text(encoding="utf-8")
@@ -196,7 +226,7 @@ def fake_fetcher_mutated(register_code: str):
 
 github_output_3 = _TMP / "github_output_run3.txt"
 os.environ["GITHUB_OUTPUT"] = str(github_output_3)
-rc = fe.run(fetcher=fake_fetcher_mutated)
+rc = run_scrape(fake_fetcher_mutated)
 check("exit code 0", rc == 0)
 changelog3 = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
 new_entries = changelog3[len(changelog2):]
@@ -215,75 +245,15 @@ check("exactly 3 changes detected in run 3", len(new_entries) == 3)
 cryptonow_entry = next(c for c in new_entries if c["type"] == "removed" and c["name"] == "Cryptonow GmbH")
 check("removed Cryptonow GmbH entry captured its registered_on date", cryptonow_entry.get("registered_on") == "15/10/2025")
 
-# describe_service_changes() used to bake ready-made Dutch sentences straight
-# into changelog.json (e.g. "Overdracht toegevoegd aan dienstverlening"), so a
-# website visitor with English selected would still see Dutch service names
-# in the "What changed" panel. It now stores a language-neutral {kind, code}
-# dict instead, and Bitpanda gaining service "j" (transfer services) in this
-# run's mutated CSV is exactly the case that used to be affected - assert the
-# stored changelog entry is structured data, not a pre-baked string, and that
-# format_change_line_nl() (used only for the Dutch Slack notification) still
-# renders the same Dutch sentence as before from that structured data.
+# describe_service_changes() stores a language-neutral {kind, code} dict (the
+# site renders it in the visitor's language), not a pre-baked Dutch string.
 bitpanda_entry = next(c for c in new_entries if c["type"] == "changed" and c["name"] == "Bitpanda GmbH")
 check("Bitpanda's service-added change is stored as a structured dict, not a pre-baked Dutch string",
       {"kind": "service_added", "code": "j"} in bitpanda_entry.get("detail", []))
-check("format_change_line_nl() renders that structured line as the expected Dutch sentence for Slack",
-      fe.format_change_line_nl({"kind": "service_added", "code": "j"}) == "Overdracht toegevoegd aan dienstverlening")
-check("format_change_line_nl() passes plain strings (generic field diffs) through unchanged",
-      fe.format_change_line_nl("status: active → withdrawn") == "status: active → withdrawn")
 
-# Slack summary priority ordering, this time *within* a single register: the
-# brand-new CASP should float above the changed/removed CASPs in the same run.
 summary_3 = read_change_summary(github_output_3)
-new_casp_idx = next(i for i, l in enumerate(summary_3) if "NewCryptoCasp" in l)
-bitpanda_idx = next(i for i, l in enumerate(summary_3) if "Bitpanda" in l)
-cryptonow_idx = next(i for i, l in enumerate(summary_3) if "Cryptonow" in l)
-check("Slack summary: the brand-new CASP line comes before the changed CASP's lines",
-      new_casp_idx < bitpanda_idx)
-check("Slack summary: the brand-new CASP line comes before the removed CASP's line",
-      new_casp_idx < cryptonow_idx)
-check("Slack summary: Bitpanda's line reads as the expected Dutch sentence end-to-end (structured data -> summarize_change_detail -> Slack text)",
-      summary_3[bitpanda_idx] == "✏️ Bitpanda GmbH (CASPs) — Overdracht toegevoegd aan dienstverlening")
-check("Slack summary: a brand-new CASP has no ' — detail' suffix (nothing to summarize)",
-      summary_3[new_casp_idx] == "🆕 NewCryptoCasp B.V. (CASPs)")
-check("Slack summary: a removed CASP has no ' — detail' suffix either",
-      summary_3[cryptonow_idx] == "❌ Cryptonow GmbH (CASPs)")
-
-print("\n=== summarize_change_detail(): grouping & truncation (option 3 Slack redesign) ===")
-
-many_services_same_country = [
-    {"kind": "service_countries_added", "code": c, "countries": ["DK"]}
-    for c in ["a", "c", "d", "e", "g", "i", "j"]  # 7 services, same new country
-]
-check("7 services gaining the same new country collapse to a count, not 7 names",
-      fe.summarize_change_detail(many_services_same_country) == "7 diensten nu ook aangeboden in: DK")
-
-few_services_same_country = [
-    {"kind": "service_countries_added", "code": c, "countries": ["DK"]}
-    for c in ["a", "e"]
-]
-check("2 services gaining the same new country are named, not collapsed",
-      fe.summarize_change_detail(few_services_same_country) == "Bewaring, Orderuitvoering nu ook aangeboden in: DK")
-
-many_countries_one_service = [{
-    "kind": "service_countries_added", "code": "a",
-    "countries": ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI",
-                  "FR", "GR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV"],
-}]
-check("20 new countries for one service are truncated to 6 named + a '+N andere' remainder",
-      fe.summarize_change_detail(many_countries_one_service) ==
-      "Bewaring nu ook aangeboden in: AT, BE, BG, CY, CZ, DE +14 andere")
-
-mixed_and_generic = [
-    {"kind": "service_added", "code": "a"},
-    {"kind": "service_removed", "code": "b"},
-    {"kind": "service_countries_added", "code": "c", "countries": ["DK"]},
-    "status: active → withdrawn",
-]
-check("More than MAX_SEGMENTS distinct aspects on one record get capped with a '+N andere wijziging(en)' remainder",
-      fe.summarize_change_detail(mixed_and_generic) ==
-      "Bewaring toegevoegd aan dienstverlening; Handelsplatform niet langer aangeboden; "
-      "Wisselen — fiat nu ook aangeboden in: DK; +1 andere wijziging(en)")
+check("Slack summary run 3: one line per change type within CASPs (added, changed, removed)",
+      summary_3 == ["🆕 1 nieuwe CASP", "✏️ 1 gewijzigde CASP", "❌ 1 verwijderde CASP"])
 
 print("\n=== field_changed: list/dict-valued field diffs (e.g. a register's own 'whitepapers' list changing shape) ===")
 
@@ -292,15 +262,6 @@ new_rec = {"id": "x1", "name": "Test EMT BV", "whitepapers": [{"url": "https://a
 field_changed_detail = fe.describe_record_change(old_rec, new_rec)
 check("describe_record_change() marks a list-valued field diff as a structured {kind: field_changed} dict, not a pre-baked Dutch string",
       {"kind": "field_changed", "field": "whitepapers"} in field_changed_detail)
-check("format_change_line_nl() renders a field_changed dict as the expected Dutch sentence for Slack",
-      fe.format_change_line_nl({"kind": "field_changed", "field": "whitepapers"}) == "whitepapers gewijzigd")
-check("format_change_line_nl() replaces underscores in multi-word field names too",
-      fe.format_change_line_nl({"kind": "field_changed", "field": "home_member_state"}) == "home member state gewijzigd")
-check("summarize_change_detail() renders a lone field_changed dict the same way (not grouped as a service, which would KeyError on a missing 'code')",
-      fe.summarize_change_detail([{"kind": "field_changed", "field": "whitepapers"}]) == "whitepapers gewijzigd")
-check("summarize_change_detail() mixes a field_changed dict alongside a scalar field-diff string correctly",
-      fe.summarize_change_detail([{"kind": "field_changed", "field": "whitepapers"}, "status: active → withdrawn"]) ==
-      "whitepapers gewijzigd; status: active → withdrawn")
 
 print("\n=== no_meaningful_change: a record flagged 'changed' with nothing worth describing ===")
 
@@ -332,13 +293,6 @@ check("Sanity check: the raw records are NOT equal (stale duplicate row dropped)
 no_meaningful_detail = fe.describe_record_change(dedup_old_rec, dedup_new_rec)
 check("describe_record_change() never returns an empty list - falls back to a 'no_meaningful_change' marker",
       no_meaningful_detail == [{"kind": "no_meaningful_change"}])
-check("format_change_line_nl() renders that marker as the expected Dutch explanation for Slack",
-      fe.format_change_line_nl({"kind": "no_meaningful_change"}) ==
-      "alleen technische opschoning in brondata, geen inhoudelijke wijziging")
-check("summarize_change_detail() renders a lone no_meaningful_change marker the same way (not grouped as a "
-      "service, which would KeyError on a missing 'code')",
-      fe.summarize_change_detail([{"kind": "no_meaningful_change"}]) ==
-      "alleen technische opschoning in brondata, geen inhoudelijke wijziging")
 
 print("\n=== clean_lei(): normalising malformed LEI values so identity/matching is stable across runs ===")
 
@@ -542,6 +496,110 @@ merged_conflict_gleif_undecided = fe.merge_esma_and_afm_casps(
 )
 check("Both valid but disagree: if GLEIF can't confirm either, falls back to ESMA's value (unchanged default behaviour)",
       merged_conflict_gleif_undecided[0]["lei"] == "AAAAAAAAAAAAAAAAAAAA")
+
+print("\n=== Safety guards: broken downloads must never wipe a register ===")
+
+# Fresh, known state: runs 1-2 data again.
+reset_data_dir()
+os.environ["GITHUB_OUTPUT"] = str(_TMP / "github_output_guard0.txt")
+run_scrape(fake_fetcher)
+baseline_changelog = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
+baseline_casps = load("casps")
+
+# 1) The WAF/proxy returns an HTML page with HTTP 200 instead of the CSV.
+html_page = "<!DOCTYPE html>\n<html><head><title>Access denied</title></head><body>Blocked</body></html>\n"
+
+
+def fetcher_html_for_casps(register_code):
+    if register_code == "CASPS":
+        return fe.parse_csv_text(html_page)
+    return fake_fetcher(register_code)
+
+
+github_output_guard1 = _TMP / "github_output_guard1.txt"
+os.environ["GITHUB_OUTPUT"] = str(github_output_guard1)
+rc = run_scrape(fetcher_html_for_casps)
+check("HTML error page instead of CSV: run still exits 0 (other registers fine)", rc == 0)
+check("HTML error page: casps.json is left untouched", load("casps") == baseline_casps)
+changelog_g1 = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
+check("HTML error page: no 'removed' entries written to the changelog", len(changelog_g1) == len(baseline_changelog))
+meta_g1 = json.loads((fe.DATA_DIR / "meta.json").read_text(encoding="utf-8"))
+check("HTML error page: the error is recorded in meta.json", "casps" in meta_g1.get("last_errors", {}))
+check("HTML error page: meta.json keeps the last known CASPs count", meta_g1["record_counts"].get("casps") == len(baseline_casps))
+check("HTML error page: register_status marks casps as failed but keeps its last success time",
+      meta_g1["register_status"]["casps"]["error"] and meta_g1["register_status"]["casps"].get("last_success"))
+error_lines_g1 = read_output_block(github_output_guard1, "error_summary")
+check("HTML error page: a Slack error line is produced for the new failure",
+      len(error_lines_g1) == 1 and error_lines_g1[0].startswith("⚠️ CASPs niet bijgewerkt"))
+
+# 2) The same failure again the next day: no second alert.
+github_output_guard2 = _TMP / "github_output_guard2.txt"
+os.environ["GITHUB_OUTPUT"] = str(github_output_guard2)
+run_scrape(fetcher_html_for_casps)
+check("Same failure on the next run: no repeated Slack error line", read_output_block(github_output_guard2, "error_summary") == [""])
+
+# 3) Recovery: one "weer bijgewerkt" line, error cleared.
+github_output_guard3 = _TMP / "github_output_guard3.txt"
+os.environ["GITHUB_OUTPUT"] = str(github_output_guard3)
+run_scrape(fake_fetcher)
+check("Recovery: a single Slack line says CASPs is updated again",
+      read_output_block(github_output_guard3, "error_summary") == ["✅ CASPs weer bijgewerkt"])
+meta_g3 = json.loads((fe.DATA_DIR / "meta.json").read_text(encoding="utf-8"))
+check("Recovery: last_errors is cleared from meta.json", "last_errors" not in meta_g3)
+
+# 4) A register that suddenly shrinks by more than half is rejected...
+big_previous = {"records": [{"id": f"id{i}", "name": f"Entity {i}"} for i in range(40)]}
+(fe.DATA_DIR / "non_compliant.json").write_text(json.dumps(big_previous), encoding="utf-8")
+os.environ["GITHUB_OUTPUT"] = str(_TMP / "github_output_guard4.txt")
+run_scrape(fake_fetcher)
+check("Large drop (40 -> 5 records): non_compliant.json is left untouched",
+      len(load("non_compliant")) == 40)
+meta_g4 = json.loads((fe.DATA_DIR / "meta.json").read_text(encoding="utf-8"))
+check("Large drop: the error explains how to accept a real drop",
+      "ALLOW_LARGE_DROP" in meta_g4.get("last_errors", {}).get("non_compliant", ""))
+
+# ...unless explicitly allowed.
+os.environ["ALLOW_LARGE_DROP"] = "1"
+run_scrape(fake_fetcher)
+del os.environ["ALLOW_LARGE_DROP"]
+check("ALLOW_LARGE_DROP=1: the genuine drop is accepted", len(load("non_compliant")) == 5)
+
+check("validate_register_rows() accepts an empty register (ART is genuinely empty)",
+      fe.validate_register_rows("art", []) is None)
+check("validate_record_count() ignores small registers", fe.validate_record_count("art", 4, 0) is None)
+
+# 5) AFM unreachable: AFM-only CASPs are carried over, not reported as removed.
+reset_data_dir()
+os.environ["GITHUB_OUTPUT"] = str(_TMP / "github_output_afm0.txt")
+run_scrape(fake_fetcher)
+changelog_afm0 = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
+github_output_afm1 = _TMP / "github_output_afm1.txt"
+os.environ["GITHUB_OUTPUT"] = str(github_output_afm1)
+rc = run_scrape(fake_fetcher, afm_fetcher=failing_afm_fetcher)
+check("AFM unreachable: run exits 0", rc == 0)
+casps_afm1 = load("casps")
+check("AFM unreachable: the AFM-only BTC Direct record is kept in casps.json",
+      any(r["name"] == "BTC Direct Europe B.V." and r["source"] == "afm" for r in casps_afm1))
+changelog_afm1 = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
+check("AFM unreachable: no changelog entries at all (nothing really changed)", len(changelog_afm1) == len(changelog_afm0))
+check("AFM unreachable: a Slack error line names the AFM register",
+      read_output_block(github_output_afm1, "error_summary") ==
+      ["⚠️ AFM-cryptoregister niet bijgewerkt: AFM unreachable (simulated)"])
+
+# AFM returns an empty export: same treatment.
+run_scrape(fake_fetcher, afm_fetcher=lambda: [])
+check("AFM export with 0 entities is treated as a failure, BTC Direct kept",
+      any(r["name"] == "BTC Direct Europe B.V." for r in load("casps")))
+
+# CASPs itself fails while AFM was already failing: AFM must not be reported as recovered.
+github_output_afm3 = _TMP / "github_output_afm3.txt"
+os.environ["GITHUB_OUTPUT"] = str(github_output_afm3)
+run_scrape(fetcher_html_for_casps)
+check("CASPs failing while AFM was failing: AFM isn't reported as recovered",
+      not any("AFM-cryptoregister weer bijgewerkt" in l for l in read_output_block(github_output_afm3, "error_summary")))
+
+check("_short_error() hides a ScrapingAnt API key in error text",
+      "secret123" not in fe._short_error(ValueError("403 for url: https://api.scrapingant.com/v2/general?url=x&x-api-key=secret123&browser=false")))
 
 print(f"\n{'ALL TESTS PASSED' if failures == 0 else f'{failures} TEST(S) FAILED'}")
 sys.exit(1 if failures else 0)

@@ -104,6 +104,28 @@ function formatTimestamp(iso) {
   });
 }
 
+// Warning shown above a register (or on the dashboard) when the last scrape
+// couldn't update it - the site then still shows the previous snapshot, so
+// "Laatst gecontroleerd" alone would wrongly suggest the data is current.
+// `keys` are meta.json register keys, plus "afm" for the AFM crypto register
+// that feeds into CASPs. Returns null when everything is up to date.
+function staleNotice(meta, keys) {
+  const errors = (meta && meta.last_errors) || {};
+  const status = (meta && meta.register_status) || {};
+  const lines = [];
+  for (const key of keys) {
+    if (!errors[key]) continue;
+    if (key === "afm") {
+      lines.push(t("staleNotice.afm"));
+    } else if (REGISTERS[key]) {
+      const since = status[key] && status[key].last_success ? formatTimestamp(status[key].last_success) : null;
+      lines.push(t("staleNotice.register", REGISTERS[key].label, since));
+    }
+  }
+  if (!lines.length) return null;
+  return el("div", { class: "stale-notice", role: "status" }, lines.map((l) => `<p>${escapeHtml(l)}</p>`).join(""));
+}
+
 async function fetchJSON(path) {
   const res = await fetch(path, { cache: "no-store" });
   if (!res.ok) throw new Error(t("misc.fetchError", path, res.status));
