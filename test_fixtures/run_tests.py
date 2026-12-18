@@ -601,5 +601,54 @@ check("CASPs failing while AFM was failing: AFM isn't reported as recovered",
 check("_short_error() hides a ScrapingAnt API key in error text",
       "secret123" not in fe._short_error(ValueError("403 for url: https://api.scrapingant.com/v2/general?url=x&x-api-key=secret123&browser=false")))
 
+print("\n=== fetch_csv_text(): retries through ScrapingAnt, then a direct request ===")
+
+import requests as _requests  # noqa: E402
+
+
+class FakeResp:
+    def __init__(self, status, body=b"", url="https://api.scrapingant.com/v2/general?url=x&x-api-key=secret123"):
+        self.status_code, self.content, self.url = status, body, url
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise _requests.HTTPError(f"{self.status_code} Client Error: Not Found for url: {self.url}", response=self)
+
+
+def scripted_get(responses):
+    calls = []
+
+    def _get(url, **kwargs):
+        calls.append(url)
+        return responses[len(calls) - 1]
+    return _get, calls
+
+
+csv_body = "\ufeffae_competentAuthority,ae_lei_name,wp_url\n".encode("utf-8")
+os.environ["SCRAPINGANT_API_KEY"] = "secret123"
+try:
+    get, calls = scripted_get([FakeResp(404), FakeResp(200, csv_body)])
+    text = fe.fetch_csv_text("ARTZZ", http_get=get, sleep=lambda s: None)
+    check("A 404 through ScrapingAnt is retried, and the second attempt's CSV is used",
+          text.startswith("ae_competentAuthority") and len(calls) == 2)
+
+    get, calls = scripted_get([FakeResp(404)] * fe.SCRAPINGANT_ATTEMPTS + [FakeResp(200, csv_body, url="esma")])
+    text = fe.fetch_csv_text("ARTZZ", http_get=get, sleep=lambda s: None)
+    check("When every ScrapingAnt attempt fails, a direct request to ESMA is tried last",
+          text.startswith("ae_competentAuthority") and calls[-1].startswith("https://www.esma.europa.eu/"))
+
+    get, calls = scripted_get([FakeResp(404)] * fe.SCRAPINGANT_ATTEMPTS + [FakeResp(403, url="esma")])
+    try:
+        fe.fetch_csv_text("ARTZZ", http_get=get, sleep=lambda s: None)
+        raised = None
+    except _requests.HTTPError as exc:
+        raised = exc
+    check("When everything fails, the first ScrapingAnt error (404) is raised, not the direct 403",
+          raised is not None and str(raised).startswith("404"))
+    check("_short_error() drops the long 'for url: ...' part (and so the API key)",
+          fe._short_error(raised) == "404 Client Error: Not Found")
+finally:
+    del os.environ["SCRAPINGANT_API_KEY"]
+
 print(f"\n{'ALL TESTS PASSED' if failures == 0 else f'{failures} TEST(S) FAILED'}")
 sys.exit(1 if failures else 0)

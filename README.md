@@ -124,6 +124,12 @@ Zonder dit secret valt `fetch_csv_text()` terug op een rechtstreeks verzoek aan 
 zodra/als ESMA de blokkade ooit weer opheft, maar tot die tijd faalt de "Run scraper"-stap dan
 weer met dezelfde 403 op alle 5 registers (zie `run()`'s "elk register mislukt"-gedrag hieronder).
 
+Niet elk proxy-adres krijgt van ESMA hetzelfde antwoord: sinds 16-12-2026 gaf `ARTZZ.csv` via
+ScrapingAnt elke dag een 404, terwijl hetzelfde bestand in een browser gewoon te downloaden was.
+`fetch_csv_text()` probeert een download daarom tot 3 keer via ScrapingAnt (telkens via een
+ander proxy-adres) en daarna nog één keer rechtstreeks bij ESMA. Mislukt alles, dan wordt de
+eerste ScrapingAnt-fout gemeld.
+
 ## Slack-meldingen
 
 De workflow post een Slack-bericht zodra een run een échte wijziging vindt (nieuw/gewijzigd/
