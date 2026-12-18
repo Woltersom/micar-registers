@@ -96,29 +96,73 @@ SCRAPINGANT_ENDPOINT = "https://api.scrapingant.com/v2/general"
 # Fetch + raw CSV parsing
 # --------------------------------------------------------------------------
 
-def fetch_csv_text(register_code: str) -> str:
+# Attempts through ScrapingAnt before falling back to a direct request. Each
+# ScrapingAnt request goes out through a different residential proxy, and
+# ESMA's CDN doesn't answer every proxy the same way: since 2026-12-16 the ART
+# file (ARTZZ.csv) came back 404 through ScrapingAnt on every daily run, while
+# the same URL downloaded fine in a browser and the other 4 files in the same
+# folder kept working. Retrying with fresh proxies (and finally a direct
+# request) rides out that kind of per-proxy hiccup.
+SCRAPINGANT_ATTEMPTS = 3
+RETRY_DELAY_SECONDS = 5
+
+
+def _fetch_via_scrapingant(url: str, api_key: str, http_get=requests.get) -> requests.Response:
+    # browser=false: a plain HTTP fetch through ScrapingAnt's proxy, not
+    # their headless-Chrome rendering path - this is a CSV file, not a
+    # page to render, and it keeps the response byte-for-byte what
+    # ESMA's server sent (Chrome's own CSV viewer would otherwise wrap
+    # it in an HTML <pre> document). proxy_type=residential: their
+    # default "datacenter" pool is the same class of IP ESMA is already
+    # blocking (see the comment above SCRAPINGANT_ENDPOINT), so this has
+    # to be explicit. ~25 credits/request x 5 registers x 1 run/day is
+    # ~3,750/month - well inside ScrapingAnt's free monthly allowance;
+    # retries only cost extra on the rare failing request.
+    resp = http_get(
+        SCRAPINGANT_ENDPOINT,
+        params={"url": url, "x-api-key": api_key, "browser": "false", "proxy_type": "residential"},
+        timeout=TIMEOUT,
+    )
+    resp.raise_for_status()
+    return resp
+
+
+def _fetch_direct(url: str, http_get=requests.get) -> requests.Response:
+    resp = http_get(url, timeout=TIMEOUT, headers=ESMA_CSV_HEADERS)
+    resp.raise_for_status()
+    return resp
+
+
+def fetch_csv_text(register_code: str, http_get=requests.get, sleep=None) -> str:
+    """Downloads one ESMA CSV. With SCRAPINGANT_API_KEY set: up to
+    SCRAPINGANT_ATTEMPTS tries through ScrapingAnt, then one direct request;
+    if everything fails, raises the first ScrapingAnt error (the direct
+    request is usually blocked, so its 403 would hide the real cause).
+    `http_get` and `sleep` are injectable for tests."""
+    import time
+    sleep = sleep or time.sleep
     url = BASE_URL.format(register_code)
     api_key = os.environ.get("SCRAPINGANT_API_KEY")
-    if api_key:
-        # browser=false: a plain HTTP fetch through ScrapingAnt's proxy, not
-        # their headless-Chrome rendering path - this is a CSV file, not a
-        # page to render, and it keeps the response byte-for-byte what
-        # ESMA's server sent (Chrome's own CSV viewer would otherwise wrap
-        # it in an HTML <pre> document). proxy_type=residential: their
-        # default "datacenter" pool is the same class of IP ESMA is already
-        # blocking (see the comment above SCRAPINGANT_ENDPOINT), so this has
-        # to be explicit. ~25 credits/request x 5 registers x 1 run/day is
-        # ~3,750/month - well inside ScrapingAnt's free monthly allowance.
-        resp = requests.get(
-            SCRAPINGANT_ENDPOINT,
-            params={"url": url, "x-api-key": api_key, "browser": "false", "proxy_type": "residential"},
-            timeout=TIMEOUT,
-        )
-    else:
-        resp = requests.get(url, timeout=TIMEOUT, headers=ESMA_CSV_HEADERS)
-    resp.raise_for_status()
-    # ESMA files are UTF-8 with a leading BOM
-    return resp.content.decode("utf-8-sig")
+    if not api_key:
+        return _fetch_direct(url, http_get).content.decode("utf-8-sig")
+
+    first_error: Exception | None = None
+    for attempt in range(1, SCRAPINGANT_ATTEMPTS + 1):
+        try:
+            resp = _fetch_via_scrapingant(url, api_key, http_get)
+            # ESMA files are UTF-8 with a leading BOM
+            return resp.content.decode("utf-8-sig")
+        except requests.RequestException as exc:
+            first_error = first_error or exc
+            print(f"[warn] {register_code}: ScrapingAnt attempt {attempt}/{SCRAPINGANT_ATTEMPTS} failed: {_short_error(exc)}",
+                  file=sys.stderr)
+            if attempt < SCRAPINGANT_ATTEMPTS:
+                sleep(RETRY_DELAY_SECONDS)
+    try:
+        return _fetch_direct(url, http_get).content.decode("utf-8-sig")
+    except requests.RequestException as exc:
+        print(f"[warn] {register_code}: direct request failed too: {_short_error(exc)}", file=sys.stderr)
+    raise first_error
 
 
 def parse_csv_text(text: str) -> list[dict]:
@@ -1196,6 +1240,9 @@ def _short_error(exc: Exception) -> str:
     can otherwise carry the full request URL, including the API key."""
     text = str(exc).splitlines()[0] if str(exc) else exc.__class__.__name__
     text = re.sub(r"x-api-key=[^&\s]+", "x-api-key=***", text)
+    # requests appends " for url: <the whole ScrapingAnt request URL>" - long,
+    # and useless in a Slack message. The register is named separately.
+    text = re.sub(r"\s+for url:\s*\S+", "", text)
     return text[:300]
 
 
