@@ -16677,5 +16677,165 @@
     "id": "ded11cfc0f8e62bb",
     "name": "Flex Market Option",
     "timestamp": "2026-12-10T23:40:30+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "60b81d9957bb0717",
+    "name": "OSL EU GmbH",
+    "detail": [
+      "lei: 8945001TKX2A5OJMNR95 → 8945001TKX2A5OJMNR45"
+    ],
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "79dcda55c33acbf1",
+    "name": "VENGA EUROPE S.L.",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "05a4569ba1ad07c2",
+    "name": "BCASH SOCIETE ANONYME",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "2773e9edfe320970",
+    "name": "XENIOS BLOCKCHAIN GROUP S.A.",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "dad5cd829a918fc4",
+    "name": "CAPITAL WALLET GREECE S.A.",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "7da4a16ed179b9bf",
+    "name": "Robinhood Europe, UAB",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "32e8ba646481e7c3",
+    "name": "UAB \"Decentralized\"",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "63b1339abfd5959c",
+    "name": "Zap (Strike) Europe Limited",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "0775ad27508e3856",
+    "name": "VAAC Technology B.V.",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "cc62eb87222e7740",
+    "name": "Altery Connect EU B.V.",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "added",
+    "register": "casps",
+    "id": "c313bd2522e4a37d",
+    "name": "Firefish Europe s.r.o.",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "633484e79f6daf5b",
+    "name": "VENGA EUROPE S.L.",
+    "registered_on": "20/11/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "400fb683672f4cc6",
+    "name": "BCASH SOCIETE ANONYME",
+    "registered_on": "30/06/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "bf71b87e14b3c8c6",
+    "name": "XENIOS BLOCKCHAIN GROUP S.A.",
+    "registered_on": "22/07/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "e957844af0865248",
+    "name": "CAPITAL WALLET GREECE S.A.",
+    "registered_on": "22/07/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "9f251c253258c323",
+    "name": "Robinhood Europe, UAB",
+    "registered_on": "29/05/2025",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "40b1d63ca48ea393",
+    "name": "UAB \"Decentralized\"",
+    "registered_on": "16/12/2025",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "9b960f1ac5a6e163",
+    "name": "Zap (Strike) Europe Limited",
+    "registered_on": "25/06/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "e57d21e5e9545b28",
+    "name": "VAAC Technology B.V.",
+    "registered_on": "12/02/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "d8308e5f4c0b6164",
+    "name": "Altery Connect EU B.V.",
+    "registered_on": "23/11/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "removed",
+    "register": "casps",
+    "id": "11ed288d5fe5423a",
+    "name": "Firefish Europe s.r.o.",
+    "registered_on": "02/01/2026",
+    "timestamp": "2026-12-19T12:52:39+00:00"
   }
 ]

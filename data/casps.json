@@ -1,6 +1,6 @@
 {
   "register": "casps",
-  "generated_at": "2026-12-18T13:51:49+00:00",
+  "generated_at": "2026-12-19T12:52:39+00:00",
   "records": [
     {
       "id": "67737a1e35f92605",
@@ -1506,7 +1506,7 @@
       "competent_authority": "Austrian Financial Market Authority (FMA)",
       "home_member_state": "AT",
       "name": "OSL EU GmbH",
-      "lei": "8945001TKX2A5OJMNR95",
+      "lei": "8945001TKX2A5OJMNR45",
       "head_office_country": "AT",
       "commercial_name": "OSL EU",
       "address": "Julius-Tandler-Platz 3/Stiege B, Stock 9, 1090 Vienna, Austria",
@@ -17151,7 +17151,7 @@
       "source": "esma"
     },
     {
-      "id": "633484e79f6daf5b",
+      "id": "79dcda55c33acbf1",
       "competent_authority": "Comision Nacional del Mercado de Valores (CNMV)",
       "home_member_state": "ES",
       "name": "VENGA EUROPE S.L.",
@@ -21610,7 +21610,7 @@
       "source": "esma"
     },
     {
-      "id": "400fb683672f4cc6",
+      "id": "05a4569ba1ad07c2",
       "competent_authority": "Hellenic Capital Market Commission (HCMC)",
       "home_member_state": "GR",
       "name": "BCASH SOCIETE ANONYME",
@@ -21636,7 +21636,7 @@
       "source": "esma"
     },
     {
-      "id": "bf71b87e14b3c8c6",
+      "id": "2773e9edfe320970",
       "competent_authority": "Hellenic Capital Market Commission (HCMC)",
       "home_member_state": "GR",
       "name": "XENIOS BLOCKCHAIN GROUP S.A.",
@@ -21670,7 +21670,7 @@
       "source": "esma"
     },
     {
-      "id": "e957844af0865248",
+      "id": "dad5cd829a918fc4",
       "competent_authority": "Hellenic Capital Market Commission (HCMC)",
       "home_member_state": "GR",
       "name": "CAPITAL WALLET GREECE S.A.",
@@ -26263,7 +26263,7 @@
       "source": "esma"
     },
     {
-      "id": "9f251c253258c323",
+      "id": "7da4a16ed179b9bf",
       "competent_authority": "Bank of Lithuania (LSC)",
       "home_member_state": "LT",
       "name": "Robinhood Europe, UAB",
@@ -26425,7 +26425,7 @@
       "source": "esma"
     },
     {
-      "id": "40b1d63ca48ea393",
+      "id": "32e8ba646481e7c3",
       "competent_authority": "Bank of Lithuania (LSC)",
       "home_member_state": "LT",
       "name": "UAB \"Decentralized\"",
@@ -34234,7 +34234,7 @@
       "source": "esma"
     },
     {
-      "id": "9b960f1ac5a6e163",
+      "id": "63b1339abfd5959c",
       "competent_authority": "Malta Financial Services Authority (MFSA)",
       "home_member_state": "MT",
       "name": "Zap (Strike) Europe Limited",
@@ -37969,7 +37969,7 @@
       "source": "esma"
     },
     {
-      "id": "e57d21e5e9545b28",
+      "id": "0775ad27508e3856",
       "competent_authority": "Netherlands Authority for the Financial Markets (AFM)",
       "home_member_state": "NL",
       "name": "VAAC Technology B.V.",
@@ -38575,7 +38575,7 @@
       "source": "esma"
     },
     {
-      "id": "d8308e5f4c0b6164",
+      "id": "cc62eb87222e7740",
       "competent_authority": "Netherlands Authority for the Financial Markets (AFM)",
       "home_member_state": "NL",
       "name": "Altery Connect EU B.V.",
@@ -40930,7 +40930,7 @@
       "source": "esma"
     },
     {
-      "id": "11ed288d5fe5423a",
+      "id": "c313bd2522e4a37d",
       "competent_authority": "National Bank of Slovakia (NBS)",
       "home_member_state": "SK",
       "name": "Firefish Europe s.r.o.",
