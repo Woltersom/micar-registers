@@ -16837,5 +16837,15 @@
     "name": "Firefish Europe s.r.o.",
     "registered_on": "02/01/2026",
     "timestamp": "2026-12-19T12:52:39+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "60b81d9957bb0717",
+    "name": "OSL EU GmbH",
+    "detail": [
+      "lei: 8945001TKX2A5OJMNR45 → 8945001TKX2A5OJMNR95"
+    ],
+    "timestamp": "2026-12-20T12:57:59+00:00"
   }
 ]
