@@ -591,6 +591,24 @@ run_scrape(fake_fetcher, afm_fetcher=lambda: [])
 check("AFM export with 0 entities is treated as a failure, BTC Direct kept",
       any(r["name"] == "BTC Direct Europe B.V." for r in load("casps")))
 
+# A CASP tracked under an id that differs from ESMA's freshly computed one
+# (e.g. it was first added via AFM) must keep that id when AFM is down too -
+# on 2026-12-19 the fallback lost it and 10 CASPs showed up as removed + added.
+casps_now = json.loads((fe.DATA_DIR / "casps.json").read_text(encoding="utf-8"))
+for rec in casps_now["records"]:
+    if rec["name"] == "Bitpanda GmbH":
+        rec["id"] = "tracked-before-id"
+(fe.DATA_DIR / "casps.json").write_text(json.dumps(casps_now), encoding="utf-8")
+changelog_before_flap = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
+run_scrape(fake_fetcher, afm_fetcher=failing_afm_fetcher)
+check("AFM unreachable: an ESMA CASP keeps its previously tracked id",
+      find(load("casps"), "Bitpanda GmbH")["id"] == "tracked-before-id")
+changelog_after_flap = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
+check("AFM unreachable: no removed + added pair for that CASP",
+      len(changelog_after_flap) == len(changelog_before_flap))
+check("AFM unreachable: the '_raw_lei' scratch field doesn't reach casps.json",
+      all("_raw_lei" not in r for r in load("casps")))
+
 # CASPs itself fails while AFM was already failing: AFM must not be reported as recovered.
 github_output_afm3 = _TMP / "github_output_afm3.txt"
 os.environ["GITHUB_OUTPUT"] = str(github_output_afm3)
