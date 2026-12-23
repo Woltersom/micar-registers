@@ -1,6 +1,6 @@
 {
   "register": "casps",
-  "generated_at": "2026-12-22T14:43:06+00:00",
+  "generated_at": "2026-12-23T14:31:33+00:00",
   "records": [
     {
       "id": "67737a1e35f92605",
@@ -1506,7 +1506,7 @@
       "competent_authority": "Austrian Financial Market Authority (FMA)",
       "home_member_state": "AT",
       "name": "OSL EU GmbH",
-      "lei": "8945001TKX2A5OJMNR95",
+      "lei": "8945001TKX2A5OJMNR45",
       "head_office_country": "AT",
       "commercial_name": "OSL EU",
       "address": "Julius-Tandler-Platz 3/Stiege B, Stock 9, 1090 Vienna, Austria",
@@ -1676,7 +1676,7 @@
       "head_office_country": "AT",
       "commercial_name": "BingX EU",
       "address": "Am Grünen Prater 2, 1020 Vienna, Austria",
-      "website": "https://www.bingx.eu",
+      "website": "https://www.bingx.eu (not yet operational)",
       "platform_website": null,
       "authorisation_date": "13/10/2026",
       "withdrawal_date": null,
@@ -1716,7 +1716,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "23/10/2026"
+          "last_update": "21/12/2026"
         },
         {
           "service": "c. exchange of crypto-assets for funds",
@@ -1752,7 +1752,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "23/10/2026"
+          "last_update": "21/12/2026"
         },
         {
           "service": "d. exchange of crypto-assets for other crypto-assets",
@@ -1788,7 +1788,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "23/10/2026"
+          "last_update": "21/12/2026"
         },
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients",
@@ -1824,7 +1824,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "23/10/2026"
+          "last_update": "21/12/2026"
         }
       ],
       "source": "esma"
@@ -1880,6 +1880,204 @@
           ],
           "comments": null,
           "last_update": "11/11/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "89f7dfc2e7c51699",
+      "competent_authority": "Austrian Financial Market Authority (FMA)",
+      "home_member_state": "AT",
+      "name": "Bitget EU GmbH",
+      "lei": "529900K171H9MPC51120",
+      "head_office_country": "AT",
+      "commercial_name": "Bitget EU",
+      "address": "Strauchgasse 3/Stiege 1/5. Stock, 1010 Vienna, Austria",
+      "website": "www.bitget-eu.com (not yet operational)",
+      "platform_website": null,
+      "authorisation_date": "18/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "a. providing custody and administration of crypto-assets on behalf of clients",
+          "countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "comments": null,
+          "last_update": "21/12/2026"
+        },
+        {
+          "service": "c. exchange of crypto-assets for funds",
+          "countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "comments": null,
+          "last_update": "21/12/2026"
+        },
+        {
+          "service": "d. exchange of crypto-assets for other crypto-assets",
+          "countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "comments": null,
+          "last_update": "21/12/2026"
+        },
+        {
+          "service": "f. placing of crypto-assets",
+          "countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "comments": null,
+          "last_update": "21/12/2026"
+        },
+        {
+          "service": "j. providing transfer services for crypto-assets on behalf of clients",
+          "countries": [
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
+          ],
+          "comments": null,
+          "last_update": "21/12/2026"
         }
       ],
       "source": "esma"
@@ -2387,26 +2585,104 @@
         {
           "service": "a. providing custody and administration of crypto-assets on behalf of clients",
           "countries": [
-            "BG"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IT",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "28/04/2026"
+          "last_update": "22/12/2026"
         },
         {
           "service": "e.execution of orders for crypto-assets on behalf of clients",
           "countries": [
-            "BG"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IT",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "28/04/2026"
+          "last_update": "22/12/2026"
         },
         {
           "service": "i. providing portfolio management on crypto-assets",
           "countries": [
-            "BG"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IT",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "28/04/2026"
+          "last_update": "22/12/2026"
         }
       ],
       "source": "esma"
@@ -3724,6 +4000,7 @@
             "FI",
             "FR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
@@ -3742,7 +4019,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "21/05/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "Placing of crypto-assets",
@@ -3760,6 +4037,7 @@
             "FI",
             "FR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
@@ -3778,7 +4056,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "21/05/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "Exchange of crypto-assets for funds",
@@ -3796,6 +4074,7 @@
             "FI",
             "FR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
@@ -3814,7 +4093,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "21/05/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "Exchange of crypto-assets for other crypto-assets",
@@ -3832,6 +4111,7 @@
             "FI",
             "FR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
@@ -3850,7 +4130,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "21/05/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "Operation of a trading platform for crypto-assets",
@@ -3868,6 +4148,7 @@
             "FI",
             "FR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
@@ -3886,7 +4167,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "21/05/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "Providing transfer services for crypto-assets on behalf of clients",
@@ -3904,6 +4185,7 @@
             "FI",
             "FR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
@@ -3922,7 +4204,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "21/05/2026"
+          "last_update": "16/12/2026"
         }
       ],
       "source": "esma"
@@ -6905,50 +7187,230 @@
         {
           "service": "a. providing custody and administration of crypto-assets on behalf of clients",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "c. exchange of crypto-assets for funds",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "d. exchange of crypto-assets for other crypto-assets",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "e. execution of orders for crypto-assets on behalf of clients",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients",
           "countries": [
-            "CY"
+            "AT",
+            "BE",
+            "BG",
+            "CY",
+            "CZ",
+            "DE",
+            "DK",
+            "EE",
+            "EL",
+            "ES",
+            "FI",
+            "FR",
+            "GR",
+            "HR",
+            "HU",
+            "IE",
+            "IS",
+            "IT",
+            "LI",
+            "LT",
+            "LU",
+            "LV",
+            "MT",
+            "NL",
+            "NO",
+            "PL",
+            "PT",
+            "RO",
+            "SE",
+            "SI",
+            "SK"
           ],
           "comments": null,
-          "last_update": "15/07/2026"
+          "last_update": "16/12/2026"
         }
       ],
       "source": "esma"
@@ -14664,6 +15126,162 @@
       "source": "esma"
     },
     {
+      "id": "fa20fd4107264755",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "HRK LUNIS AG",
+      "lei": "529900TPGTVU8EHK2750",
+      "head_office_country": "DE",
+      "commercial_name": "HRK LUNIS AG",
+      "address": "Friedrichstraße 31\n60323 Frankfurt",
+      "website": "www.hrklunis.de",
+      "platform_website": null,
+      "authorisation_date": "08/12/2027",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "08/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "5b165467df88b5ca",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "Volksbank Bad Salzuflen eG",
+      "lei": "529900AYWQ6YJFL4WK91",
+      "head_office_country": "DE",
+      "commercial_name": "Volksbank Bad Salzuflen eG",
+      "address": "Schloßstraße 6-8, 32108 Bad Salzuflen",
+      "website": "www.vbbs.de",
+      "platform_website": null,
+      "authorisation_date": "30/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "14/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "7be76998a4d282a9",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "Sparkasse KölnBonn",
+      "lei": "5299001ADI8FLGT0GU28",
+      "head_office_country": "DE",
+      "commercial_name": "Sparkasse KölnBonn",
+      "address": "Hahnenstraße 57,  50667 Köln",
+      "website": "https://www.sparkasse-koelnbonn.de",
+      "platform_website": null,
+      "authorisation_date": "14/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "10/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "a1ca6e3a03551c3c",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "Raiffeisenbank eG",
+      "lei": "5299000AFYN2KIDKYP77",
+      "head_office_country": "DE",
+      "commercial_name": "Raiffeisenbank eG",
+      "address": "Europaplatz 1, 34225 Baunatal",
+      "website": "www.rb-baunatal.de",
+      "platform_website": null,
+      "authorisation_date": "17/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "07/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "1a5b061ce72afdde",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "VR-Bank Mitte eG",
+      "lei": "529900Y1AW7UA055TW89",
+      "head_office_country": "DE",
+      "commercial_name": "VR-Bank Mitte eG",
+      "address": "Westerstieg 5, 37115 Duderstadt",
+      "website": "www.vrbankmitte.de",
+      "platform_website": null,
+      "authorisation_date": "08/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "16/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "5cf22d736220e1ce",
+      "competent_authority": "Federal Financial Supervisory Authority (BaFin)",
+      "home_member_state": "DE",
+      "name": "Volksbank Schermbeck eG",
+      "lei": "529900ZCSB2NXEMMW107",
+      "head_office_country": "DE",
+      "commercial_name": "Volksbank Schermbeck eG",
+      "address": "Mittelstraße 54, 46514 Schermbeck",
+      "website": "www.vb-schermbeck.de",
+      "platform_website": null,
+      "authorisation_date": "26/01/2027",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "DE"
+          ],
+          "comments": null,
+          "last_update": "21/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
       "id": "5851ed02452fae27",
       "competent_authority": "Finanstilsynet",
       "home_member_state": "DK",
@@ -15978,7 +16596,10 @@
         {
           "service": "a. providing custody and administration of crypto-assets on behalf of clients.",
           "countries": [
-            "ES"
+            "ES",
+            "IE",
+            "LU",
+            "PT"
           ],
           "comments": null,
           "last_update": "07/08/2025"
@@ -15986,7 +16607,10 @@
         {
           "service": "g. reception and transmission of orders for crypto-assets on behalf of clients.",
           "countries": [
-            "ES"
+            "ES",
+            "IE",
+            "LU",
+            "PT"
           ],
           "comments": null,
           "last_update": "07/08/2025"
@@ -15994,7 +16618,10 @@
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients.",
           "countries": [
-            "ES"
+            "ES",
+            "IE",
+            "LU",
+            "PT"
           ],
           "comments": null,
           "last_update": "07/08/2025"
@@ -17219,10 +17846,13 @@
         {
           "service": "c. exchange of crypto-assets for funds",
           "countries": [
-            "ES"
+            "ES",
+            "AT",
+            "DE",
+            "RO"
           ],
           "comments": null,
-          "last_update": "30/11/2026"
+          "last_update": "18/12/2026"
         }
       ],
       "source": "esma"
@@ -21610,6 +22240,59 @@
       "source": "esma"
     },
     {
+      "id": "6d10c55021dd8484",
+      "competent_authority": "Autorité des Marchés Financiers (AMF)",
+      "home_member_state": "FR",
+      "name": "BOURSORAMA SA",
+      "lei": "9695003SJ7Z9C9HIGV14",
+      "head_office_country": "FR",
+      "commercial_name": "BOURSORAMA",
+      "address": "44 RUE TRAVERSIERE, 92100 BOULOGNE-BILLANCOURT, France",
+      "website": "https://www.boursorama.com",
+      "platform_website": "https://www.boursorama.com",
+      "authorisation_date": "10/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "FR"
+          ],
+          "comments": null,
+          "last_update": "10/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "bb2df1d82f0eb4e5",
+      "competent_authority": "Autorité des Marchés Financiers (AMF)",
+      "home_member_state": "FR",
+      "name": "ARKEA DIRECT BANK SA",
+      "lei": "969500EYUH381IUM2589",
+      "head_office_country": "FR",
+      "commercial_name": "ARKEA",
+      "address": "1 B PLACE DE LA DEFENSE, TOUR TRINITY,  92400 COURBEVOIE, France",
+      "website": "https://www.keytradebank.be",
+      "platform_website": "https://www.keytradebank.be",
+      "authorisation_date": "10/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "FR",
+            "BE"
+          ],
+          "comments": null,
+          "last_update": "10/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
       "id": "05a4569ba1ad07c2",
       "competent_authority": "Hellenic Capital Market Commission (HCMC)",
       "home_member_state": "GR",
@@ -25457,22 +26140,29 @@
           "countries": [
             "AT",
             "BE",
+            "BG",
             "CY",
             "CZ",
             "DE",
             "DK",
+            "EE",
             "ES",
             "FI",
             "FR",
             "GR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
             "LI",
+            "LT",
             "LU",
+            "LV",
+            "MT",
             "NL",
             "NO",
+            "PL",
             "PT",
             "RO",
             "SE",
@@ -25480,29 +26170,36 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "24/08/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "c. exchange of crypto-assets for funds",
           "countries": [
             "AT",
             "BE",
+            "BG",
             "CY",
             "CZ",
             "DE",
             "DK",
+            "EE",
             "ES",
             "FI",
             "FR",
             "GR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
             "LI",
+            "LT",
             "LU",
+            "LV",
+            "MT",
             "NL",
             "NO",
+            "PL",
             "PT",
             "RO",
             "SE",
@@ -25510,29 +26207,36 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "24/08/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "d. exchange of crypto-assets for other crypto-assets",
           "countries": [
             "AT",
             "BE",
+            "BG",
             "CY",
             "CZ",
             "DE",
             "DK",
+            "EE",
             "ES",
             "FI",
             "FR",
             "GR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
             "LI",
+            "LT",
             "LU",
+            "LV",
+            "MT",
             "NL",
             "NO",
+            "PL",
             "PT",
             "RO",
             "SE",
@@ -25540,29 +26244,36 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "24/08/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "e. execution of orders for crypto-assets on behalf of clients",
           "countries": [
             "AT",
             "BE",
+            "BG",
             "CY",
             "CZ",
             "DE",
             "DK",
+            "EE",
             "ES",
             "FI",
             "FR",
             "GR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
             "LI",
+            "LT",
             "LU",
+            "LV",
+            "MT",
             "NL",
             "NO",
+            "PL",
             "PT",
             "RO",
             "SE",
@@ -25570,29 +26281,36 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "24/08/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "g. reception and transmission of orders for crypto-assets on behalf of clients",
           "countries": [
             "AT",
             "BE",
+            "BG",
             "CY",
             "CZ",
             "DE",
             "DK",
+            "EE",
             "ES",
             "FI",
             "FR",
             "GR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
             "LI",
+            "LT",
             "LU",
+            "LV",
+            "MT",
             "NL",
             "NO",
+            "PL",
             "PT",
             "RO",
             "SE",
@@ -25600,29 +26318,36 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "24/08/2026"
+          "last_update": "16/12/2026"
         },
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients",
           "countries": [
             "AT",
             "BE",
+            "BG",
             "CY",
             "CZ",
             "DE",
             "DK",
+            "EE",
             "ES",
             "FI",
             "FR",
             "GR",
             "HR",
+            "HU",
             "IE",
             "IS",
             "IT",
             "LI",
+            "LT",
             "LU",
+            "LV",
+            "MT",
             "NL",
             "NO",
+            "PL",
             "PT",
             "RO",
             "SE",
@@ -25630,7 +26355,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "24/08/2026"
+          "last_update": "16/12/2026"
         }
       ],
       "source": "esma"
@@ -30378,7 +31103,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "26/06/2026"
+          "last_update": "15/12/2026"
         },
         {
           "service": "b. operation of a trading platform for crypto-assets",
@@ -30396,7 +31121,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "26/06/2026"
+          "last_update": "15/12/2026"
         },
         {
           "service": "c. exchange of crypto-assets for funds",
@@ -30414,7 +31139,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "26/06/2026"
+          "last_update": "15/12/2026"
         },
         {
           "service": "d. exchange of crypto-assets for other crypto-assets",
@@ -30432,7 +31157,25 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "26/06/2026"
+          "last_update": "15/12/2026"
+        },
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [
+            "BG",
+            "CZ",
+            "EE",
+            "HR",
+            "HU",
+            "LT",
+            "LV",
+            "PL",
+            "RO",
+            "SI",
+            "SK"
+          ],
+          "comments": null,
+          "last_update": "15/12/2026"
         },
         {
           "service": "f. placing of crypto-assets",
@@ -30450,7 +31193,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "26/06/2026"
+          "last_update": "15/12/2026"
         },
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients",
@@ -30468,7 +31211,7 @@
             "SK"
           ],
           "comments": null,
-          "last_update": "26/06/2026"
+          "last_update": "15/12/2026"
         }
       ],
       "source": "esma"
@@ -30833,7 +31576,7 @@
       "commercial_name": "Atrya Technologies SIA",
       "address": "Marijas iela 2A, Riga, Latvia, LV-1050",
       "website": "www.hansepay.de",
-      "platform_website": "www.hansepay.de",
+      "platform_website": null,
       "authorisation_date": "30/09/2026",
       "withdrawal_date": null,
       "status": "active",
@@ -31317,6 +32060,96 @@
           ],
           "comments": null,
           "last_update": "02/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "f8b8d19059a1c295",
+      "competent_authority": "Latvijas Banka",
+      "home_member_state": "LV",
+      "name": "Payset, SIA",
+      "lei": "648800JPPMVG3GEZTM74",
+      "head_office_country": "LV",
+      "commercial_name": "Payset",
+      "address": "Skanstes iela 50, Rīga, LV-1013",
+      "website": null,
+      "platform_website": null,
+      "authorisation_date": "09/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "a. providing custody and administration of crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        },
+        {
+          "service": "c. exchange of crypto-assets for funds d",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        },
+        {
+          "service": "Exchange of crypto-assets for other crypto-assets",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        },
+        {
+          "service": "j. providing transfer services for crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        }
+      ],
+      "source": "esma"
+    },
+    {
+      "id": "1700221768dc188b",
+      "competent_authority": "Latvijas Banka",
+      "home_member_state": "LV",
+      "name": "Autopay Europe SIA",
+      "lei": "259400ES9KZ2TPBKUX43",
+      "head_office_country": "LV",
+      "commercial_name": "Autopay",
+      "address": "Tērbatas iela 14-2, Riga, LV-1011, Latvia",
+      "website": "www.https://autopay.eu/",
+      "platform_website": null,
+      "authorisation_date": "16/12/2026",
+      "withdrawal_date": null,
+      "status": "active",
+      "services": [
+        {
+          "service": "a. providing custody and administration of crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        },
+        {
+          "service": "c. exchange of crypto-assets for funds d",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        },
+        {
+          "service": "Exchange of crypto-assets for other crypto-assets",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        },
+        {
+          "service": "e. execution of orders for crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
+        },
+        {
+          "service": "j. providing transfer services for crypto-assets on behalf of clients",
+          "countries": [],
+          "comments": null,
+          "last_update": "18/12/2026"
         }
       ],
       "source": "esma"
@@ -36380,7 +37213,7 @@
       "lei": "724500T7PFN30PF3ZQ87",
       "head_office_country": "NL",
       "commercial_name": "Amdax B.V., Amdax Group",
-      "address": "Gustav Mahlerplein 45 - 1082MS Amsterdam - The Netherlands",
+      "address": "Herikerbergweg 181 - Unit 4.3 -1101 CN Amsterdam - The Netherlands",
       "website": "https://www.amdax.com/nl | https://www.getnovelist.nl/en",
       "platform_website": null,
       "authorisation_date": "26/06/2025",
@@ -36422,7 +37255,7 @@
             "SE"
           ],
           "comments": null,
-          "last_update": "02/11/2026"
+          "last_update": "22/12/2026"
         },
         {
           "service": "e. execution of orders for crypto-assets on behalf of clients",
@@ -36459,7 +37292,7 @@
             "SE"
           ],
           "comments": null,
-          "last_update": "02/11/2026"
+          "last_update": "22/12/2026"
         },
         {
           "service": "i. providing portfolio management on crypto-assets",
@@ -36496,7 +37329,7 @@
             "SE"
           ],
           "comments": null,
-          "last_update": "02/11/2026"
+          "last_update": "22/12/2026"
         },
         {
           "service": "j. providing transfer services for crypto-assets on behalf of clients",
@@ -36533,7 +37366,7 @@
             "SE"
           ],
           "comments": null,
-          "last_update": "02/11/2026"
+          "last_update": "22/12/2026"
         }
       ],
       "source": "esma"

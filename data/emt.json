@@ -1,6 +1,6 @@
 {
   "register": "emt",
-  "generated_at": "2026-12-22T14:43:06+00:00",
+  "generated_at": "2026-12-23T14:31:33+00:00",
   "records": [
     {
       "id": "0673627ac8c1d954",
@@ -267,8 +267,8 @@
       "name": "SALVUS",
       "lei": "969500SGAEBRXYUAJ739",
       "head_office_country": "FR",
-      "commercial_name": null,
-      "address": "9 Rue du Quatre Septembre, 75002 PARIS",
+      "commercial_name": "Schuman Financial",
+      "address": "69 boulevard Haussmann, 75008 Paris, France",
       "website": "https://schuman.io",
       "authorisation_date": "22/11/2024",
       "withdrawal_date": null,
@@ -280,7 +280,7 @@
           "dti": "KR4DF4ZJ2|BNTTMH9HK",
           "dti_ffg": "2BKLSP3D6",
           "comments": "No comment. Ongoing additional review of the qualitative information provided in each WP item, in accordance with MiCA/ESMA ITS provisionand other MiCA compliant WP\"",
-          "last_update": "23/03/2026"
+          "last_update": "27/11/2026"
         }
       ],
       "institution_type": "Electronic money institution",
