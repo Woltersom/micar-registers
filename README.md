@@ -58,7 +58,11 @@ Nederland gevestigde en vergunde CASP is de AFM-bron dus geregeld actueler.
 
 De AFM publiceert dit register als een los `.xlsx`-bestand (geen CSV-API zoals ESMA), dus
 `fetch_afm_rows()`/`normalize_afm()` in `fetch_esma.py` gebruiken `openpyxl` om het in te
-lezen. AFM herformatteert dit bestand af en toe (kolomvolgorde, titelregels) — de parser zoekt
+lezen. Sinds december 2026 zet AFM de publicatiedatum in de bestandsnaam
+(`register-cryptopartijen-20261222.xlsx`); de oude vaste naam verwijst naar een "Pagina niet
+gevonden"-pagina. `find_afm_xlsx_url()` leest daarom de actuele downloadlink van AFM's
+registerpagina en valt alleen terug op de oude vaste naam als die pagina geen link bevat. AFM
+herformatteert dit bestand af en toe (kolomvolgorde, titelregels) — de parser zoekt
 daarom dynamisch naar de rij die begint met "Entity name" in plaats van een vaste rij-offset
 aan te nemen. Is AFM's bestand tijdelijk niet bereikbaar (of leeg)? Dan gebruikt de scraper
 ESMA's data plus de AFM-only CASPs uit de vorige snapshot (`_carry_over_afm_records()`), zodat
