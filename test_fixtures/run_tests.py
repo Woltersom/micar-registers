@@ -650,5 +650,44 @@ try:
 finally:
     del os.environ["SCRAPINGANT_API_KEY"]
 
+print("\n=== AFM: the download link is read from the register page ===")
+
+
+class FakePage:
+    def __init__(self, status, text="", content=b""):
+        self.status_code, self.text, self.content = status, text, content
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise _requests.HTTPError(f"{self.status_code} Client Error")
+
+
+page_html = (
+    '<a href="/~/profmedia/files/registers/register-cryptopartijen-20261201.xlsx">old</a>'
+    '<a href="/~/profmedia/files/registers/register-cryptopartijen-20261222.xlsx">Download</a>'
+)
+check("find_afm_xlsx_url() picks the newest dated link from the page, as an absolute URL",
+      fe.find_afm_xlsx_url(lambda url, **kw: FakePage(200, page_html)) ==
+      "https://www.afm.nl/~/profmedia/files/registers/register-cryptopartijen-20261222.xlsx")
+check("find_afm_xlsx_url() falls back to the fixed file name when the page has no link",
+      fe.find_afm_xlsx_url(lambda url, **kw: FakePage(200, "<html>no links</html>")) == fe.AFM_XLSX_URL)
+check("find_afm_xlsx_url() falls back to the fixed file name when the page can't be loaded",
+      fe.find_afm_xlsx_url(lambda url, **kw: FakePage(500)) == fe.AFM_XLSX_URL)
+
+
+def afm_get_returning_html(url, **kw):
+    if url == fe.AFM_REGISTER_PAGE_URL:
+        return FakePage(200, page_html)
+    return FakePage(200, "<!DOCTYPE html><title>Pagina niet gevonden</title>", b"<!DOCTYPE html><title>Pagina niet gevonden</title>")
+
+
+try:
+    fe.fetch_afm_rows(afm_get_returning_html)
+    afm_err = None
+except Exception as exc:
+    afm_err = exc
+check("fetch_afm_rows() reports a web page instead of an .xlsx clearly (not 'File is not a zip file')",
+      isinstance(afm_err, fe.SuspiciousDataError) and "web page" in str(afm_err))
+
 print(f"\n{'ALL TESTS PASSED' if failures == 0 else f'{failures} TEST(S) FAILED'}")
 sys.exit(1 if failures else 0)

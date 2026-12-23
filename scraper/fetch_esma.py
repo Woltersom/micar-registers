@@ -520,7 +520,14 @@ def normalize_non_compliant(rows: list[dict]) -> list[dict]:
 # the "AFM register" block in run() below.
 # --------------------------------------------------------------------------
 
+# Since 2026-12 AFM puts the publication date in the file name
+# ("register-cryptopartijen-20261222.xlsx"), and the old fixed name redirects
+# to AFM's "page not found" page (served with HTTP 200, which then failed in
+# openpyxl as "File is not a zip file"). So the current link is read from the
+# register page itself (find_afm_xlsx_url); the fixed name is only a fallback.
+AFM_REGISTER_PAGE_URL = "https://www.afm.nl/en/sector/registers/vergunningenregisters/cryptopartijen"
 AFM_XLSX_URL = "https://www.afm.nl/~/profmedia/files/registers/register-cryptopartijen.xlsx"
+_AFM_XLSX_LINK_RE = re.compile(r'href="([^"]*register-cryptopartijen[^"]*\.xlsx)"', re.I)
 
 # AFM writes the home member state / passport countries as full English
 # names / codes in free text rather than ESMA's consistent ISO codes -
@@ -541,13 +548,37 @@ _AFM_KNOWN_EEA_CODES = set(AFM_COUNTRY_NAME_TO_CODE.values())
 _AFM_SERVICE_LINE_RE = re.compile(r"^\(([a-j])\)\s*(.*)$", re.I)
 
 
-def fetch_afm_rows() -> list[tuple]:
+def find_afm_xlsx_url(http_get=requests.get) -> str:
+    """Returns the current download link of AFM's crypto register, read from
+    the register page. With several links, the one with the latest date in
+    its name wins. Falls back to the old fixed AFM_XLSX_URL if the page can't
+    be read or has no matching link."""
+    try:
+        resp = http_get(AFM_REGISTER_PAGE_URL, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
+        resp.raise_for_status()
+        links = _AFM_XLSX_LINK_RE.findall(resp.text)
+    except Exception as exc:
+        print(f"[warn] couldn't read AFM's register page, using the fixed file name: {_short_error(exc)}", file=sys.stderr)
+        return AFM_XLSX_URL
+    if not links:
+        print("[warn] no register-cryptopartijen*.xlsx link on AFM's register page, using the fixed file name", file=sys.stderr)
+        return AFM_XLSX_URL
+    link = max(links, key=lambda l: re.sub(r"\D", "", l.rsplit("/", 1)[-1]))
+    return requests.compat.urljoin(AFM_REGISTER_PAGE_URL, link)
+
+
+def fetch_afm_rows(http_get=requests.get) -> list[tuple]:
     """Downloads and parses the AFM crypto register (.xlsx). AFM's export has
     a few title/blank rows before the real header, and has reformatted this
     file before - rather than hardcoding a row offset, scan for the row
     whose first cell is literally "Entity name" and take everything after it."""
-    resp = requests.get(AFM_XLSX_URL, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
+    url = find_afm_xlsx_url(http_get)
+    resp = http_get(url, timeout=TIMEOUT, headers={"User-Agent": USER_AGENT})
     resp.raise_for_status()
+    if not resp.content.startswith(b"PK"):
+        # An .xlsx is a zip file. Anything else is a web page, e.g. AFM's
+        # "page not found" after the file moved.
+        raise SuspiciousDataError(f"AFM returned a web page instead of the Excel file ({url})")
     wb = openpyxl.load_workbook(io.BytesIO(resp.content), data_only=True, read_only=True)
     ws = wb[wb.sheetnames[0]]
     all_rows = list(ws.iter_rows(values_only=True))
