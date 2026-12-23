@@ -1321,26 +1321,22 @@ def run(
             # (see merge_esma_and_afm_casps). AFM being unreachable
             # shouldn't fail the run - fall back to ESMA's data plus the
             # AFM-only records from the previous snapshot.
+            esma_current = current
             try:
                 afm_current = normalize_afm(afm_fetcher())
                 if not afm_current:
                     raise SuspiciousDataError("AFM register parsed to 0 entities")
-                current = merge_esma_and_afm_casps(current, afm_current, previous, gleif_lookup=gleif_lookup)
+                current = merge_esma_and_afm_casps(esma_current, afm_current, previous, gleif_lookup=gleif_lookup)
             except Exception as exc:
                 errors["afm"] = _short_error(exc)
                 print(f"[warn] failed to fetch/merge AFM register, keeping previous AFM-only records: {errors['afm']}", file=sys.stderr)
-                # Still worth a GLEIF-by-name fallback for an ESMA LEI that's
-                # malformed on its own - and "_raw_lei" must be stripped here
-                # too, since it's scratch data that never reaches casps.json.
-                current = [
-                    {
-                        **{k: v for k, v in rec.items() if k != "_raw_lei"},
-                        "lei": _reconcile_lei(_raw_lei_of(rec), None, rec.get("name"),
-                                              rec.get("head_office_country"), gleif_lookup=gleif_lookup),
-                        "source": "esma",
-                    }
-                    for rec in current
-                ]
+                # Same merge with no AFM reading, so ESMA records keep the id
+                # they were tracked under before (e.g. one first added via
+                # AFM). Building the records here directly used ESMA's
+                # freshly computed ids instead: on 2026-12-19 (AFM timeout)
+                # that made 10 CASPs show up as removed + added. The merge
+                # also strips "_raw_lei" and does the GLEIF-by-name fallback.
+                current = merge_esma_and_afm_casps(esma_current, [], previous, gleif_lookup=gleif_lookup)
                 current += _carry_over_afm_records(current, previous)
 
         changes = diff_records(register, previous, current)
