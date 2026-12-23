@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-23T14:31:33+00:00",
+  "last_checked": "2026-12-23T15:28:41+00:00",
   "record_counts": {
     "whitepapers": 693,
     "art": 0,
@@ -7,30 +7,27 @@
     "casps": 439,
     "non_compliant": 716
   },
-  "last_change_at": "2026-12-23T14:31:33+00:00",
+  "last_change_at": "2026-12-23T15:28:41+00:00",
   "register_status": {
     "whitepapers": {
-      "last_success": "2026-12-23T14:31:33+00:00",
+      "last_success": "2026-12-23T15:28:41+00:00",
       "error": null
     },
     "art": {
-      "last_success": "2026-12-23T14:31:33+00:00",
+      "last_success": "2026-12-23T15:28:41+00:00",
       "error": null
     },
     "emt": {
-      "last_success": "2026-12-23T14:31:33+00:00",
+      "last_success": "2026-12-23T15:28:41+00:00",
       "error": null
     },
     "casps": {
-      "last_success": "2026-12-23T14:31:33+00:00",
+      "last_success": "2026-12-23T15:28:41+00:00",
       "error": null
     },
     "non_compliant": {
-      "last_success": "2026-12-23T14:31:33+00:00",
+      "last_success": "2026-12-23T15:28:41+00:00",
       "error": null
     }
-  },
-  "last_errors": {
-    "afm": "File is not a zip file"
   }
 }

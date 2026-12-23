@@ -21216,5 +21216,15 @@
     "name": "LWEX",
     "registered_on": "45698",
     "timestamp": "2026-12-23T14:31:33+00:00"
+  },
+  {
+    "type": "changed",
+    "register": "casps",
+    "id": "60b81d9957bb0717",
+    "name": "OSL EU GmbH",
+    "detail": [
+      "lei: 8945001TKX2A5OJMNR45 → 8945001TKX2A5OJMNR95"
+    ],
+    "timestamp": "2026-12-23T15:28:41+00:00"
   }
 ]
