@@ -55,7 +55,7 @@ DATA_DIR = ROOT / "data"
 HISTORY_DIR = DATA_DIR / "history"
 
 TIMEOUT = 30
-# A descriptive custom User-Agent ("BTCDirect-ESMA-MiCAR-Tracker/1.0 ...")
+# A descriptive custom User-Agent (naming this tracker)
 # worked fine for ESMA's CSV endpoints for the life of this project, until
 # every run from 2026-10-22 onward started getting "403 Client Error:
 # Forbidden" for all 5 registers at once - while the exact same URLs loaded
