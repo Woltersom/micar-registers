@@ -223,19 +223,19 @@ for (const key of Object.keys(REGISTERS)) {
   // AFM-only fields (authorisation number/type, EU-passport, etc.) ONLY for
   // source === "afm" records, never for ESMA-native ones.
   if (key === "casps" && data.records.length) {
-    const btcDirect = data.records.find((r) => (r.name || "").includes("BTC Direct"));
-    check(`${key}: AFM-merged BTC Direct fixture row is present with source "afm"`, !!btcDirect && btcDirect.source === "afm");
-    if (btcDirect) {
-      const { known } = expandCaspServiceEntries(btcDirect.services);
-      check(`${key}: BTC Direct's AFM services ("(c)...", "(d)...", "(j)...") resolve to codes c/d/j via the CASP_SERVICES machinery`,
+    const exampleAfm = data.records.find((r) => (r.name || "").includes("Voorbeeld Crypto"));
+    check(`${key}: AFM-merged Voorbeeld Crypto fixture row is present with source "afm"`, !!exampleAfm && exampleAfm.source === "afm");
+    if (exampleAfm) {
+      const { known } = expandCaspServiceEntries(exampleAfm.services);
+      check(`${key}: Voorbeeld Crypto's AFM services ("(c)...", "(d)...", "(j)...") resolve to codes c/d/j via the CASP_SERVICES machinery`,
         known.has("c") && known.has("d") && known.has("j") && !known.has("a"));
       check(`${key}: authorisationTypeLabel translates AFM's authorisation type`,
-        authorisationTypeLabel(btcDirect.authorisation_type) === "Vergunning (art. 63)");
+        authorisationTypeLabel(exampleAfm.authorisation_type) === "Vergunning (art. 63)");
 
-      openDetail(REGISTERS.casps, btcDirect);
+      openDetail(REGISTERS.casps, exampleAfm);
       const afmDetailBody = document.getElementById("detail-body").innerHTML;
       check(`${key}: detail view shows "Databron: AFM..." for an AFM-sourced record`, afmDetailBody.includes(t("detail.dataSourceAfm")));
-      check(`${key}: detail view shows the AFM-only "Vergunningsnummer" field for an AFM-sourced record`, afmDetailBody.includes(t("detail.authorisationNumber")) && afmDetailBody.includes("41000009"));
+      check(`${key}: detail view shows the AFM-only "Vergunningsnummer" field for an AFM-sourced record`, afmDetailBody.includes(t("detail.authorisationNumber")) && afmDetailBody.includes("99999999"));
 
       const esmaRecord = data.records.find((r) => r.source === "esma");
       if (esmaRecord) {
@@ -255,7 +255,7 @@ for (const key of Object.keys(REGISTERS)) {
 // --------------------------------------------------------------------------
 // These regression checks predate the AFM merge and assert exact counts
 // against the 6 ESMA-native CASPs.json fixture rows - filter out the
-// AFM-merged BTC Direct row (covered separately above) so they stay decoupled
+// AFM-merged Voorbeeld Crypto row (covered separately above) so they stay decoupled
 // from that merge and keep testing the original ESMA-only behaviour untouched.
 const caspsData = JSON.parse(fs.readFileSync(`${SITE_TEST_DATA}/data/casps.json`, "utf-8"));
 caspsData.records = caspsData.records.filter((r) => r.source !== "afm");

@@ -46,16 +46,16 @@ def fake_fetcher(register_code: str):
 
 
 # A minimal AFM register export (the rows after the "Entity name" header -
-# see fetch_afm_rows()). BTC Direct is AFM-only (not in the ESMA CASPS
+# see fetch_afm_rows()). The fictional "Voorbeeld Crypto B.V." is AFM-only (not in the ESMA CASPS
 # fixture), so it gets merged into casps.json with source "afm".
 AFM_ROWS = [
     (
-        "BTC Direct Europe B.V.", "41000009", "Authorisation (art. 63 MiCAR)", "The Netherlands",
+        "Voorbeeld Crypto B.V.", "99999999", "Authorisation (art. 63 MiCAR)", "The Netherlands",
         None, None, None,
         "(c) exchange of crypto-assets for funds;\n(d) exchange of crypto-assets for other crypto-assets;\n"
         "(j) providing transfer services for crypto-assets on behalf of clients",
-        "BTC Direct", "724500TESTBTCDIRECT1", "Sportstraat 1, Utrecht",
-        "https://btcdirect.eu", "Outgoing to: BE, DE, FR", None,
+        "Voorbeeld Crypto", "724500EXAMPLECASP001", "Voorbeeldstraat 1, Utrecht",
+        "https://example.com", "Outgoing to: BE, DE, FR", None,
     ),
 ]
 
@@ -143,9 +143,9 @@ stratos = find(casps, "Stratos Europe Ltd")
 check("Stratos Europe Ltd status withdrawn (has end date)", stratos["status"] == "withdrawn")
 
 check("CASPs: 6 unique ESMA entities from 11 sample rows", len([c for c in casps if c["source"] == "esma"]) == 6)
-btc_direct = find(casps, "BTC Direct Europe B.V.")
-check("AFM-only BTC Direct merged into CASPs with source 'afm'", btc_direct["source"] == "afm")
-check("AFM services rewritten to ESMA's 'x. desc' shape", [s_["service"][:2] for s_ in btc_direct["services"]] == ["c.", "d.", "j."])
+example_afm = find(casps, "Voorbeeld Crypto B.V.")
+check("AFM-only Voorbeeld Crypto merged into CASPs with source 'afm'", example_afm["source"] == "afm")
+check("AFM services rewritten to ESMA's 'x. desc' shape", [s_["service"][:2] for s_ in example_afm["services"]] == ["c.", "d.", "j."])
 
 allunity = find(emt, "AllUnity GmbH")
 check("AllUnity GmbH grouped to 3 whitepapers", len(allunity["whitepapers"]) == 3)
@@ -578,8 +578,8 @@ os.environ["GITHUB_OUTPUT"] = str(github_output_afm1)
 rc = run_scrape(fake_fetcher, afm_fetcher=failing_afm_fetcher)
 check("AFM unreachable: run exits 0", rc == 0)
 casps_afm1 = load("casps")
-check("AFM unreachable: the AFM-only BTC Direct record is kept in casps.json",
-      any(r["name"] == "BTC Direct Europe B.V." and r["source"] == "afm" for r in casps_afm1))
+check("AFM unreachable: the AFM-only Voorbeeld Crypto record is kept in casps.json",
+      any(r["name"] == "Voorbeeld Crypto B.V." and r["source"] == "afm" for r in casps_afm1))
 changelog_afm1 = json.loads((fe.DATA_DIR / "history" / "changelog.json").read_text(encoding="utf-8"))
 check("AFM unreachable: no changelog entries at all (nothing really changed)", len(changelog_afm1) == len(changelog_afm0))
 check("AFM unreachable: a Slack error line names the AFM register",
@@ -588,8 +588,8 @@ check("AFM unreachable: a Slack error line names the AFM register",
 
 # AFM returns an empty export: same treatment.
 run_scrape(fake_fetcher, afm_fetcher=lambda: [])
-check("AFM export with 0 entities is treated as a failure, BTC Direct kept",
-      any(r["name"] == "BTC Direct Europe B.V." for r in load("casps")))
+check("AFM export with 0 entities is treated as a failure, Voorbeeld Crypto kept",
+      any(r["name"] == "Voorbeeld Crypto B.V." for r in load("casps")))
 
 # A CASP tracked under an id that differs from ESMA's freshly computed one
 # (e.g. it was first added via AFM) must keep that id when AFM is down too -
